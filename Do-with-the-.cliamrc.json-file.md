@@ -46,6 +46,8 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 
 This option is not required, and sandbox is disabled by default.
 
+! Mailgun sandbox mode require that the domain must be sandboxXXX.mailgun.org.
+
 ### consumer
 
 If you compile yourself your templates, or if your external provider do that for you, the *consumer* property can keep very light 

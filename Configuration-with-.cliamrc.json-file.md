@@ -44,7 +44,7 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 
 This option is not required, and sandbox is disabled by default.
 
-! Mailgun sandbox mode require that the domain must be sandboxXXX.mailgun.org.
+Note that the Mailgun sandbox mode require a specific parameter: the domain must be sandboxXXX.mailgun.org.
 
 ### consumer
 
@@ -105,16 +105,16 @@ Mode property is required and can take only one value from *api* or *smtp* as mo
 
 #### Web API
 
-If you work with an exernal provider, you must indicates some informations about that, and your *mode* should look like this:
+If you work with a web API provider, you must indicates some informations about that, and your *mode* should look like this:
 
 ```json
 {
   "mode": {
     "api": {
-      "name": "sparkpost", // sparkpost | sendgrid | mailgun | mailjet | mandrill | amazon-ses | mailersend | sendinblue | postmark
+      "name": "sparkpost",
       "credentials": {
         "apiKey": "c3441fdb49167f78fd983d0c682b863998238180",
-        "token": "" // Required by Mailjet only
+        "token": ""
       },
       "templates" : {
         "user.created": "123465798123456789",
@@ -125,9 +125,15 @@ If you work with an exernal provider, you must indicates some informations about
 }
 ```
 
-An important thing here is the composition of the *templates* property, who's a map between Cliam transactional events and templates references from the provider.
+Property *name* should be one of following supported providers:
 
-So the key of a *templates* children property must be one of [supported transactions](), or *default*. And the value is the reference of the template at your supplier.
+```typescript
+type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'sendinblue' | 'postmark';
+```
+
+Property *templates* is a map between Cliam transactional events and templates references from the provider.
+
+So the key of a *templates* children property **must be** one of [supported transactions](), or *default*. And the value **must be** the reference of the template at your supplier.
 
 Apart from *mode.api.credentials.token* - required only by Mailjet, all keys are required and must be defined when you use an external web API to send your emails.
 
@@ -159,13 +165,17 @@ If you have one account, according to web API suppliers recommandations, we sugg
 
 That being said, SMTP is an email standard and used universally. Web API was created to connect with provider system more efficiently and might not be a viable option for all users. SMTP relay can also be used to connect with an existing application like a CRM system or a mail client like Outlook.
 
-In all cases, the idea is that if you have an API key from a web API provider, use it and define *mode.api*. With this mode, you can:
+**So the idea is that if you have an API key from a web API provider, use it and define *mode.api*.** 
+
+With this mode, you can:
 
 - Use online templates stored by your supplier
 - Use your own compiled templates passed as buffers
 - Use Cliam default templates compiled on the fly
 
-If you don't have web API access, or because you wish use a specific SMTP server to meet a particular use case, use *mode.smtp*. With this mode, you can:
+**If you don't have web API access, or because you meet a particular use case, use *mode.smtp*.**
+
+With this mode, you can:
 
 - Use your own compiled templates passed as buffers
 - Use Cliam default templates compiled on the fly

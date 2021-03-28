@@ -15,7 +15,7 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
 | [ sandbox ]   | object        | active: boolean <br> from: object <br> to: object | Enable / disable sandbox mode <br> Sender settings <br> Recipient settings | true \| false <br> / <br> / | false <br> / <br> / |
-| consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | / <br> / <br> / <br> / <br> / <br> / <br> / |
+| consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ email: string ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Brand email <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | / <br> / <br> / <br> / <br> / <br> / <br> / <br> / |
 | mode          | object        | api: object \| smtp: object | Web API settings \| SMTP settings | / |
 
 <h2 id="properties-details">> Properties details</h2>
@@ -80,6 +80,7 @@ However, if you wish to use the templates exposed by Cliam, then these will be c
       "city": "New-York",
       "country": "USA"
     },
+    "email": "contact@john-doe.com",
     "phone": "+18666148152",
     "socials": [
       { "name": "github", "url": "https://github.com/john-doe/" }

@@ -1,5 +1,3 @@
-# Do with the .cliamrc.json file
-
 The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with the definition of this simple and small configuration file, and it's thanks to this way of doing things that it is so easy to work without change the implementation.
 
 ## > Table of contents
@@ -17,7 +15,7 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 | Property      | Type          | Properties | Description  | Values | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------ | ------- |
 | [ sandbox ]   | object        | active: boolean <br> from: object <br> to: object | Enable / disable sandbox mode <br> Sandbox from settings <br> Sandbox to settings | true \| false <br> { name, address } <br> { name, address } | false <br> / <br> / |
-| consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | * <br> * <br> { from: { name, email }, to: { name, email } } <br> * <br> { street, num, zip, city, country } <br> { logo, primaryColor, secondaryColor, tertiaryColor, quaternaryColor } <br> [ { name, url } ] | / <br> / <br> / <br> / <br> / <br> / <br> / |
+| consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | * <br> * <br> { from, to } <br> * <br> { street, num, zip, city, country } <br> { logo, primary, secondary, tertiary, quaternary } <br> [ { name, url } ] | / <br> / <br> / <br> / <br> / <br> / <br> / |
 | mode          | object        | api: object \| smtp: object | Web API settings \| SMTP settings | { api } \| { smtp } | / |
 
 <h2 id="properties-details">> Properties details</h2>

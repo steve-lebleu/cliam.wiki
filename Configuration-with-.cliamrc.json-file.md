@@ -14,7 +14,7 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
-| [ sandbox ]   | object        | active: boolean <br> from: object <br> to: object | Enable / disable sandbox mode <br> Sandbox from settings <br> Sandbox to settings | true \| false <br> { name, address } <br> { name, address } | false <br> / <br> / |
+| [ sandbox ]   | object        | active: boolean <br> from: object <br> to: object | Enable / disable sandbox mode <br> Sender settings <br> Recipient settings | true \| false <br> / <br> / | false <br> / <br> / |
 | consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | / <br> / <br> / <br> / <br> / <br> / <br> / |
 | mode          | object        | api: object \| smtp: object | Web API settings \| SMTP settings | / |
 
@@ -22,7 +22,7 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 
 ### sandbox
 
-The sandbox property enable / disable a sandbox environment, and define the specifc recipients used in this mode.
+The sandbox property enable / disable a sandbox environment, and define the specifc addresses used in this mode. This option is not required, and sandbox is disabled by default.
 
 ```json
 {
@@ -42,8 +42,6 @@ The sandbox property enable / disable a sandbox environment, and define the spec
 
 When the sandbox is active, some providers does'nt distribute really the mail, but returns a success or an error message as they would in a real situation.
 
-This option is not required, and sandbox is disabled by default.
-
 Note that the Mailgun sandbox mode require a specific parameter: the domain must be sandboxXXX.mailgun.org.
 
 ### consumer
@@ -58,7 +56,7 @@ If you compile yourself your templates, or if your external provider do that for
 }
 ```
 
-However, if you wish to use the templates offered by cliam, then these will be compiled on the fly and you must provide some additional information:
+However, if you wish to use the templates exposed by Cliam, then these will be compiled on the fly and you must provide some additional information:
 
 ```json
 {
@@ -97,13 +95,13 @@ However, if you wish to use the templates offered by cliam, then these will be c
 }
 ```
 
+In this use case, all fields are required. 
+
 Property *socials* should be an array of objects for wich each entry name must be one of following supported social networks:
 
 ```typescript
 type SocialNetwork = 'github' | 'facebook' | 'twitter' | 'linkedin' | 'youtube' | 'instagram' | 'pinterest'
 ```
-
-In this use case, all fields are required. 
 
 ### mode
 
@@ -137,11 +135,9 @@ Property *name* should be one of following supported providers:
 type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'sendinblue' | 'postmark';
 ```
 
-Property *templates* is a map between Cliam transactional events and templates references from the provider.
+Property *templates* is a map between Cliam transactional events and templates references from the provider.  So the key of a *templates* children property **must be** one of [supported transactions](https://github.com/konfer-be/cliam/wiki/Transactions), or *default*. And the value **must be** the reference of the template at your supplier.
 
-So the key of a *templates* children property **must be** one of [supported transactions](), or *default*. And the value **must be** the reference of the template at your supplier.
-
-Apart from *mode.api.credentials.token* - required only by Mailjet, all keys are required and must be defined when you use an external web API to send your emails.
+Apart from *mode.api.credentials.token* - required by Mailjet only, all keys are required and must be defined when you use an external web API to send your emails.
 
 #### SMTP server
 
@@ -188,4 +184,4 @@ With this mode, you can:
 
 <h2 id="examples">> Examples</h2>
 
-:point_right: See [use cases examples]()
+:point_right: See [use cases examples](https://github.com/konfer-be/cliam/wiki/Use-cases)

@@ -1,5 +1,3 @@
-# Do with the request payload
-
 Request payload can be very light according to different use cases.
 
 ## > Table of contents
@@ -86,7 +84,7 @@ In practice, you will need to do this in two cases:
 
 In the first case, you define the template and its variables, so you know the expected payload.
 
-In the second case, you use cliam templates. See the [transactions list]() to find more about expected payloads according to transactions.
+In the second case, you use cliam templates. See the [transactions list](https://github.com/konfer-be/cliam/wiki/Transactions) to find more about expected payloads according to transactions.
 
 In a third case, you will not need to do with *data* property when you compile with 'self', since you compile your own content. In this case, see the *buffers* section below.
 
@@ -113,4 +111,4 @@ Note that the plain text version is not required, and if she's omitted we genera
 
 <h2 id="examples">> Examples</h2>
 
-:point_right: See [use cases examples]()
+:point_right: See [use cases examples](https://github.com/konfer-be/cliam/wiki/Use-cases).

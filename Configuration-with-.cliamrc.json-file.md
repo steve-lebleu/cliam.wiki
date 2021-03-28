@@ -12,11 +12,11 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 
 <h2 id="resume-members">> Resume members</h2>
 
-| Property      | Type          | Properties | Description  | Values | Default |
-| ------------- |:-------------:| ---------- | ------------ | ------ | ------- |
+| Property      | Type          | Properties | Description  | Default |
+| ------------- |:-------------:| ---------- | ------------ | ------- |
 | [ sandbox ]   | object        | active: boolean <br> from: object <br> to: object | Enable / disable sandbox mode <br> Sandbox from settings <br> Sandbox to settings | true \| false <br> { name, address } <br> { name, address } | false <br> / <br> / |
-| consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | * <br> * <br> { from, to } <br> * <br> { street, num, zip, city, country } <br> { logo, primary, secondary, tertiary, quaternary } <br> [ { name, url } ] | / <br> / <br> / <br> / <br> / <br> / <br> / |
-| mode          | object        | api: object \| smtp: object | Web API settings \| SMTP settings | { api } \| { smtp } | / |
+| consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | / <br> / <br> / <br> / <br> / <br> / <br> / |
+| mode          | object        | api: object \| smtp: object | Web API settings \| SMTP settings | / |
 
 <h2 id="properties-details">> Properties details</h2>
 
@@ -84,7 +84,7 @@ However, if you wish to use the templates offered by cliam, then these will be c
     },
     "phone": "+18666148152",
     "socials": [
-      { "name": "github", "url": "https://github.com/john-doe/" } // github | facebook | twitter | linkedin | youtube | instagram | pinterest
+      { "name": "github", "url": "https://github.com/john-doe/" }
     ],
     "theme": {
       "logo": "https://www.john-doe.com/img/design/logo.png",
@@ -95,6 +95,12 @@ However, if you wish to use the templates offered by cliam, then these will be c
     }
   }
 }
+```
+
+Property *socials* should be an array of objects for wich each entry name must be one of following supported social networks:
+
+```typescript
+type SocialNetwork = 'github' | 'facebook' | 'twitter' | 'linkedin' | 'youtube' | 'instagram' | 'pinterest'
 ```
 
 In this use case, all fields are required. 
@@ -169,18 +175,16 @@ That being said, SMTP is an email standard and used universally. Web API was cre
 
 With this mode, you can:
 
-- Use online templates stored by your supplier
-- Use your own compiled templates passed as buffers
-- Use Cliam default templates compiled on the fly
+- Use online templates stored by your supplier.
+- Use your own compiled templates passed as buffers.
+- Use Cliam default templates compiled on the fly.
 
 **If you don't have web API access, or because you meet a particular use case, use *mode.smtp*.**
 
 With this mode, you can:
 
-- Use your own compiled templates passed as buffers
-- Use Cliam default templates compiled on the fly
-
-If you want to use your web API provider's SMTP relay, you can technically do so but it is not recommended for the reasons given above. Also note that **you cannot** - for the time being - **use the templates hosted by your provider if you use smtp mode**.
+- Use your own compiled templates passed as buffers.
+- Use Cliam default templates compiled on the fly.
 
 <h2 id="examples">> Examples</h2>
 

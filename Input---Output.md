@@ -1,0 +1,59 @@
+# Errors and success responses
+
+## > Bootstrapping discarded
+
+If your *.cliamrc.json* contains some errors, the process is exited with code 0 and explicit error message:
+
+```shell
+> Error in .cliamrc.json: "consumer.name" is not allowed
+```
+
+## > Error
+
+Always a SendingError:
+
+```javascript
+{
+  statusCode: Number,
+  statusText: String,
+  errors: String[]
+}
+```
+
+### As validation error
+
+```javascript
+{
+  statusCode: 400,
+  statusText: 'Validation error',
+  errors: [ '"meta.to[0].email" must be a valid email' ]
+}
+```
+
+### As sending error
+
+```javascript
+{
+  statusCode: 403,
+  statusText: 'Forbidden.',
+  errors: [ '' ]
+}
+```
+
+## > Success
+
+Always as SendingResponse:
+
+```javascript
+{
+  accepted: [ 'john.doe@example.com' ],
+  uri: null,
+  httpVersion: null,
+  headers: null,
+  method: 'POST',
+  body: { from: 'george.moe@example.com', to: [ 'john.doe@example.com' ] },
+  statusCode: 202,
+  statusMessage: '250 2.0.0 Ok: queued as 4F6wl33N22zlh8T2',
+  messageId: '<2e89cb3a-9b82-6dc3-9b08-485050d3a2ac@example.com>'
+}
+```

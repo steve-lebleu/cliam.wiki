@@ -1,5 +1,3 @@
-# Errors and success responses
-
 ## > Bootstrapping discarded
 
 If your *.cliamrc.json* contains some errors, the process is exited with code 0 and explicit error message:
@@ -10,7 +8,7 @@ If your *.cliamrc.json* contains some errors, the process is exited with code 0 
 
 ## > Error
 
-Always a SendingError:
+Returned error have always the same format, regardless used mode or provider:
 
 ```javascript
 {
@@ -42,7 +40,7 @@ Always a SendingError:
 
 ## > Success
 
-Always as SendingResponse:
+Returned success response have always the same format, regardless used mode or provider:
 
 ```javascript
 {

@@ -1,10 +1,8 @@
-# How to use default templates ?
-
 You can use the provided default templates if you don't have.
 
 ## > Configure
 
-In the *.cliamrc.json* file, fill the exhaustive consumer options:
+In the *.cliamrc.json* file, fill the exhaustive consumer options. Each of these fields is required.
 
 ```json
 {
@@ -33,19 +31,35 @@ In the *.cliamrc.json* file, fill the exhaustive consumer options:
 }
 ```
 
-Don't hesitate to test many colors configurations and switch between one or other depending on the outcome.
+See []() to know more about fields constraints.
 
 ## > Send
 
-You must explicitely indicates that you wish use Cliam as compiler. So, in your request payload, add the compiler property with "cliam" value:
+First, you must explicitely indicates that you wish use Cliam as compiler. So, in your [request payload](), set the compiler property to "default":
 
 ```javascript
 {
-  compiler: 'cliam',
+  compiler: 'default',
   meta: { ... },
   data: { ... }
 }
 ```
 
-See the transactions page to learn more about the payloads settings according to the different transactions.
+Next, you must define your data according to the transaction that you wish fire. By example, if you wish send a welcome email to an user, you must define following data request payload:
+
+```javascript
+{
+  compiler: 'default',
+  meta: { ... },
+  data: { 
+    message: String,
+    cta: {
+      label: String,
+      link: String
+    } 
+  }
+}
+```
+
+See the [transactions page](https://github.com/konfer-be/cliam/wiki/Transactions) to learn more about payload settings.
 

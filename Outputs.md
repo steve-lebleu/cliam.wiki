@@ -1,3 +1,5 @@
+Here you don't have to do with volatile and/or polymorphic responses.
+
 ## > Bootstrapping discarded
 
 If your *.cliamrc.json* contains some errors, the process is exited with code 0 and explicit error message:

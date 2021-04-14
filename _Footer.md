@@ -1,1 +1,1 @@
-[https://img.shields.io/badge/discuss%20on-slack-brightgreen?logo=slack]()
+[![Discuss on Slack](https://img.shields.io/badge/discuss%20on-slack-brightgreen?logo=slack)](http://www.konfer.be)

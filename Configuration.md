@@ -30,11 +30,11 @@ The sandbox property enable / disable a sandbox environment, and define the spec
     "active": false,
     "from": {
       "name": "John Doe",
-      "address": "john.doe@example.com"
+      "email": "john.doe@example.com"
     },
     "to": {
       "name": "George Moe",
-      "address": "george.moe@example.com"
+      "email": "george.moe@example.com"
     }
   }
 }
@@ -42,26 +42,33 @@ The sandbox property enable / disable a sandbox environment, and define the spec
 
 When the sandbox is active, some providers does'nt distribute really the mail, but returns a success or an error message as they would in a real situation.
 
-Note that the Mailgun sandbox mode require a specific parameter: the domain must be sandboxXXX.mailgun.org.
+Some remarks about sandbox mode:
+
+- Mailgun sandbox mode requires that the domain must be sandboxXXX_YOUR_SANDBOX_DOMAIN_ID_XXX.mailgun.org.
+- Postmark open test@blackhole.postmarkapp.com as target address for your tests.
+- Sendinblue don't expose any sandbox.
 
 ### consumer
 
-If you compile yourself your templates, or if your external provider do that for you, the *consumer* property can keep very light 
+#### Basics
+
+If you compile yourself your templates, or if your external provider do that for you, the basic *consumer* property can keep very very light as well:
 
 ```json
 {
   "consumer": {
-    "domain": "https://www.john-doe.com"
+    "domain": "https://www.john-doe.com",
   }
 }
 ```
 
-However, if you wish to use the templates exposed by Cliam, then these will be compiled on the fly and you must provide some additional information:
+#### With default addresses
+
+You can specify *from* and *reply-to* default informations in *addresses* property:
 
 ```json
 {
   "consumer": {
-    "company": "John Doe Incorporated",
     "domain": "https://www.john-doe.com",
     "addresses": {
       "from": {
@@ -72,7 +79,21 @@ However, if you wish to use the templates exposed by Cliam, then these will be c
         "name": "John Doe",
         "email": "john.doe@example.com"
       }
-    },
+    }
+  }
+}
+```
+This is not a requirement. When you put this information in cliamrc.json, you don't have to do it anymore during your queries, but you can. By example to manage a one shot case.
+
+#### With custom theme informations
+
+However, if you wish to use the templates exposed by Cliam, then these will be compiled on the fly and you must provide some additional information:
+
+```json
+{
+  "consumer": {
+    "domain": "https://www.john-doe.com",
+    "company": "John Doe Incorporated",
     "location": {
       "street": "Casino street",
       "num": "7",
@@ -116,29 +137,28 @@ If you work with a web API provider, you must indicates some informations about 
 {
   "mode": {
     "api": {
-      "name": "sparkpost",
+      "name": "PROVIDER_NAME",
       "credentials": {
-        "apiKey": "c3441fdb49167f78fd983d0c682b863998238180",
-        "token": ""
+        "apiKey": "YOUR_API_KEY",
+        "token": "YOUR_PROVIDER_TOKEN"
       },
       "templates" : {
-        "user.created": "123465798123456789",
-        "user.registered": "my-first-email",
+        "user.created": "YOUR_TEMPLATE_ID",
+        "user.registered": "YOUR_OTHER_TEMPLATE_ID",
       }
     }
   }
 }
 ```
 
-Property *name* should be one of following supported providers:
+Property *name* is required and must be one of following supported providers:
 
 ```typescript
 type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'sendinblue' | 'postmark';
 ```
+Property *mode.api.credentials.apiKey* is obviously required. *mode.api.credentials.token* - is required by Mailjet only.
 
-Property *templates* is a map between Cliam transactional events and templates references from the provider.  So the key of a *templates* children property **must be** one of [supported transactions](https://github.com/konfer-be/cliam/wiki/Transactions), or *default*. And the value **must be** the reference of the template at your supplier.
-
-Apart from *mode.api.credentials.token* - required by Mailjet only, all keys are required and must be defined when you use an external web API to send your emails.
+Property *mode.api.templates* is a map between Cliam transactional events and templates references from the provider. She's required if you wish use your provider templates. In this case, the key of a *templates* children property **must be** one of [supported transactions](https://github.com/konfer-be/cliam/wiki/Transactions) (it can be a custom transaction), or *default*. The value **must be** the reference of the template at your supplier.
 
 #### SMTP server
 
@@ -158,13 +178,15 @@ If you work with a SMTP server, your *mode* should look like this:
 }
 ```
 
+All properties are required.
+
 <h2 id="web-api-or-smtp">> Web API or SMTP ?</h2>
 
 If you have one account, according to web API suppliers recommandations, we suggest that you use the Web API when possible for several reasons:
 
-- SMTP relay creates multiple points of potential failure, meaning that there are more places in the conversation between the sender and the provider that could cause one of those “not okay” messages.
-- Web API is faster. The extra back and forth necessary in SMTP relay can cause some (minimal) latency for customers who are outside of country location from provider.
-- Web API keys allow you to generate an authentication credential separate from your username password, which significantly lowers the chance of someone using your account to send spam or phish.
+- SMTP relay creates multiple points of potential failure.
+- Web API is faster.
+- Web API keys allow significantly lowers the chance of someone using your account to send spam or phish.
 
 That being said, SMTP is an email standard and used universally. Web API was created to connect with provider system more efficiently and might not be a viable option for all users. SMTP relay can also be used to connect with an existing application like a CRM system or a mail client like Outlook.
 

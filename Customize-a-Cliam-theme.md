@@ -35,21 +35,12 @@ See []() to know more about fields constraints.
 
 ## > Send
 
-First, you must explicitely indicates that you wish use Cliam as compiler. So, in your [request payload](), set the compiler property to "default":
+When you don't provides templates in *cliamrc.json*, and when you don't pass any *content*, system fallback on default templates and try to compile it on the fly.
+
+So, you must define your data according to the transaction that you wish fire. By example, if you wish send a welcome email to an user, you must define following data request payload:
 
 ```javascript
 {
-  compiler: 'default',
-  meta: { ... },
-  data: { ... }
-}
-```
-
-Next, you must define your data according to the transaction that you wish fire. By example, if you wish send a welcome email to an user, you must define following data request payload:
-
-```javascript
-{
-  compiler: 'default',
   meta: { ... },
   data: { 
     message: String,
@@ -62,4 +53,3 @@ Next, you must define your data according to the transaction that you wish fire.
 ```
 
 See the [transactions page](https://github.com/konfer-be/cliam/wiki/Transactions) to learn more about payload settings.
-

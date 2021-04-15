@@ -1,6 +1,15 @@
 Here you don't have to do with volatile and/or polymorphic responses.
 
-## > Bootstrapping discarded
+## > Table of contents
+
+- [Error](#error)
+  - [Bootstrapping discarded](#bootstrapping-discarded)
+  - [Process error](#process-error)
+- [Success](#success)
+
+<h2 id="error">> Error</h2>
+
+<h3 id="bootstrapping-discarded">Bootstrapping discarded</h3>
 
 If your *.cliamrc.json* contains some errors, the process is exited with code 0 and explicit error message:
 
@@ -8,7 +17,7 @@ If your *.cliamrc.json* contains some errors, the process is exited with code 0 
 > Error in .cliamrc.json: "consumer.name" is not allowed
 ```
 
-## > Error
+<h3 id="process-error">Process error</h3>
 
 Returned error have always the same format, regardless used mode or provider:
 
@@ -20,7 +29,7 @@ Returned error have always the same format, regardless used mode or provider:
 }
 ```
 
-### As validation error
+#### As validation error
 
 ```javascript
 {
@@ -30,7 +39,7 @@ Returned error have always the same format, regardless used mode or provider:
 }
 ```
 
-### As sending error
+#### As sending error
 
 ```javascript
 {
@@ -40,7 +49,7 @@ Returned error have always the same format, regardless used mode or provider:
 }
 ```
 
-## > Success
+<h2 id="success">> Success</h2>
 
 Returned success response have always the same format, regardless used mode or provider:
 

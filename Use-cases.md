@@ -1,15 +1,292 @@
 ## > Table of contents
 
-- [Use a custom transaction](#custom-transaction)
-- [Customize a default theme](#customize-theme)
+- [Send with web API provider](#send-with-web-api)
+  - [Using provider template](#send-with-web-api-template)
+  - [Using your own template](#send-with-web-api-and-your-template)
+  - [Using cliam template](#send-with-web-api-and-cliam-template)
+- [Send with SMTP](#send-with-smtp)
+  - [Using your own template](#send-with-smtp-and-your-template)
+  - [Using cliam template](#send-with-smtp-and-cliam-template)
+- [Customization](#customization)
+  - [Using a custom transaction](#custom-transaction)
+  - [Using a custom theme](#customize-theme)
 
-<h2 id="custom-transaction">> Use a custom transaction</h2>
+<h2 id="send-with-web-api">> Send with web API provider</h2>
 
-### 1rst step: link your template
+Most common use case is email sending with your API provider. For all examples below, we start with the idea to send a welcome email to an user.
+
+<h3 id="send-with-web-api-template">Using provider template</h3>
+
+#### 1rst step: configure .cliamrc.json
+
+In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+
+```json
+{
+  "mode": {
+    "api": {
+      "name": "YOUR_PROVIDER_NAME",
+      "credentials": {
+        "apiKey": "YOUR_API_KEY",
+        "token": "YOUR_TOKEN_ONLY_IF_YOU_ARE_USING_MAILJET"
+      },
+      "templates": {
+        "user.welcome": "YOUR_TEMPLATE_ID_REFERENCE_AT_YOUR_PROVIDER",
+        "...": "..."
+      }
+    }
+  }
+}
+```
+
+#### 2nd step: adapt your input, fire transaction and send email
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+
+const payload = {
+  meta: {...},
+  data: {...}
+};
+
+Cliam.emit('user.welcome', payload)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
+```
+
+<h3 id="send-with-web-api-and-your-template">Using your own template</h3>
+
+#### 1rst step: configure .cliamrc.json
+
+In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+
+```json
+{
+  "mode": {
+    "api": {
+      "name": "YOUR_PROVIDER_NAME",
+      "credentials": {
+        "apiKey": "YOUR_API_KEY",
+        "token": "YOUR_TOKEN_ONLY_IF_YOU_ARE_USING_MAILJET"
+      }
+    }
+  }
+}
+```
+
+#### 2nd step: adapt your input, fire transaction and send email
+
+The only thing that you must do, is to fill the *content* property instead of *data* in your payload. 
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+
+const payload = {
+  meta: {...},
+  content: [
+    { type: 'text/html', value: '' }
+  ]
+};
+  
+Cliam.emit('user.welcome', payload)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
+```
+
+The *content* property accept an object array as value:
+
+- Min 1 object with type text/html.
+- Max 2 objects (type text/html and type text/plain).
+- Type text/plain is optionnal and will be generated from text/html if not present.
+
+<h3 id="send-with-web-api-and-cliam-template">Using cliam template</h3>
+
+#### 1rst step: configure .cliamrc.json
+
+In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+
+```json
+{
+  "mode": {
+    "api": {
+      "name": "YOUR_PROVIDER_NAME",
+      "credentials": {
+        "apiKey": "YOUR_API_KEY",
+        "token": "YOUR_TOKEN_ONLY_IF_YOU_ARE_USING_MAILJET"
+      }
+    }
+  }
+}
+```
+
+#### 2nd step: adapt your input, fire transaction and send email
+
+Set the *compiler* property to 'default' in your payload, and assign values with the structure that goes well in *data* property:
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+
+const payload = {
+  compiler: 'default',
+  meta: {...},
+  data: {
+    user: { 
+      username: 'John Doe',
+      email: 'john.doe@example.com'
+    },
+    message: 'Hi John ! \n\n Welcome on board !',
+    cta: {
+      label: 'Go to your profile',
+      link: 'https://www.example.com/profile'
+    }
+  }
+};
+  
+Cliam.emit('user.welcome', payload)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
+```
+
+See [transactions](https://github.com/konfer-be/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
+
+<h2 id="send-with-smtp">> Send with SMTP</h2>
+
+Other common way to send email is to use directly a SMTP server.
+
+<h3 id="send-with-smtp-and-your-template">Using your own template</h3>
+
+#### 1rst step: configure .cliamrc.json
+
+In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *smtp*:
+
+```json
+{
+  "mode": {
+    "smtp": {
+      "host": "YOUR_SMTP_HOST",
+      "username": "YOUR_SMTP_USERNAME",
+      "password": "YOUR_SMTP_PASSWORD",
+      "port": "YOUR_SMTP_PORT",
+      "secure": true|false,
+    }
+  }
+}
+```
+
+#### 2nd step: adapt your input, fire transaction and send email
+
+The only thing that you must do, is to fill the *content* property instead of *data* in your payload. 
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+
+const payload = {
+  meta: {...},
+  content: [
+    { type: 'text/html', value: '' }
+  ]
+};
+  
+Cliam.emit('user.welcome', payload)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
+```
+
+The *content* property accept an object array as value:
+
+- Min 1 object with type text/html.
+- Max 2 objects (type text/html and type text/plain).
+- Type text/plain is optionnal and will be generated from text/html if not present.
+
+<h3 id="send-with-smtp-and-cliam-template">Using cliam template</h3>
+
+#### 1rst step: configure .cliamrc.json
+
+In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *smtp*:
+
+```json
+{
+  "mode": {
+    "smtp": {
+      "host": "YOUR_SMTP_HOST",
+      "username": "YOUR_SMTP_USERNAME",
+      "password": "YOUR_SMTP_PASSWORD",
+      "port": "YOUR_SMTP_PORT",
+      "secure": true|false,
+    }
+  }
+}
+```
+
+#### 2nd step: adapt your input, fire transaction and send email
+
+Set the *compiler* property to 'default' in your payload, and assign values with the structure that goes well in *data* property:
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+
+const payload = {
+  compiler: 'default',
+  meta: {...},
+  data: {
+    user: { 
+      username: 'John Doe',
+      email: 'john.doe@example.com'
+    },
+    message: 'Hi John ! \n\n Welcome on board !',
+    cta: {
+      label: 'Go to your profile',
+      link: 'https://www.example.com/profile'
+    }
+  }
+};
+  
+Cliam.emit('user.welcome', payload)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
+```
+
+See [transactions](https://github.com/konfer-be/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
+
+<h2 id="custom-transaction">> Customization</h2>
+
+<h3 id="custom-transaction">Using a custom transaction</h3>
+
+#### 1rst step: link your template
 
 If you compile yourself your template, skip this step.
 
-Else, in *cliamrc.json*, add a template entry for your transaction:
+Else, in *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, add a template entry for your transaction:
 
 ```json
 {
@@ -23,7 +300,7 @@ Else, in *cliamrc.json*, add a template entry for your transaction:
 }
 ```
 
-### 2nd step: subscribe
+#### 2nd step: subscribe
 
 ```javascript
 import { Cliam } from 'cliam';
@@ -33,7 +310,7 @@ import { Cliam } from 'cliam';
 Cliam.subscribe('my.custom.event');
 ```
 
-### 3rd step: fire transaction and send email
+#### 3rd step: fire transaction and send email
 
 ```javascript
 import { Cliam } from 'cliam';
@@ -49,13 +326,13 @@ Cliam.emit('my.custom.event', data)
   });
 ```
 
-<h2 id="customize-theme">> Customize a default theme</h2>
+<h3 id="customize-theme">Customize a default theme</h3>
 
 You can use the provided default templates if you don't have.
 
-### Configure cliamrc.json
+#### 1rst step: configure cliamrc.json
 
-In the *.cliamrc.json* file, fill the exhaustive consumer options. Each of these fields is required when you're using default templates.
+In the *[.cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)* file, fill the exhaustive consumer options. Each of these fields is required when you're using default templates.
 
 ```json
 {
@@ -88,16 +365,15 @@ See also:
 - [Cliamrc](https://github.com/konfer-be/cliam/wiki/Configuration) configuration instructions.
 - [Validation files](https://github.com/konfer-be/cliam/tree/main/src/validations) to know more about fields constraints.
 
-### Send with adapted request payload
+#### 2nd step: adapt your request payload
 
-When you don't provides templates in *cliamrc.json*, and you don't pass any *content*, the system fallback on default templates and try to compile on the fly.
-
-So, the principal requirement is that you must define your *data* porperty according to the transaction that you wish fire. 
+So, the principal requirements are that you must define *compiler* and *data* properties according to the transaction that you wish fire. 
 
 By example, if you wish send a welcome email to an user, you must define following data request payload:
 
 ```javascript
 {
+  compiler: 'default',
   meta: { ... },
   data: { 
     message: String,
@@ -107,6 +383,24 @@ By example, if you wish send a welcome email to an user, you must define followi
     } 
   }
 }
+```
+
+Note that when you don't provides templates in *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, and you don't pass any *content*, the system fallback on default templates and try to compile on the fly.
+
+#### 3rd step: fire transaction and send email
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+  
+Cliam.emit('my.event', data)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
 ```
 
 See [transactions page](https://github.com/konfer-be/cliam/wiki/Transactions) to learn more about payload settings.

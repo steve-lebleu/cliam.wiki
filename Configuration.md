@@ -2,15 +2,14 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 
 ## > Table of contents
 
-- [Resume members](#resume-members)
+- [Resume properties](#resume-properties)
 - [Properties details](#properties-details)
   - [sandbox](#sandbox)
   - [consumer](#consumer)
   - [mode](#mode)
-- [Web API or SMTP ?](#web-api-or-smtp)
 - [Examples](#examples)
 
-<h2 id="resume-members">> Resume members</h2>
+<h2 id="resume-properties">> Resume properties</h2>
 
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
@@ -179,31 +178,6 @@ If you work with a SMTP server, your *mode* should look like this:
 ```
 
 All properties are required.
-
-<h2 id="web-api-or-smtp">> Web API or SMTP ?</h2>
-
-If you have one account, according to web API suppliers recommandations, we suggest that you use the Web API when possible for several reasons:
-
-- SMTP relay creates multiple points of potential failure.
-- Web API is faster.
-- Web API keys allow significantly lowers the chance of someone using your account to send spam or phish.
-
-That being said, SMTP is an email standard and used universally. Web API was created to connect with provider system more efficiently and might not be a viable option for all users. SMTP relay can also be used to connect with an existing application like a CRM system or a mail client like Outlook.
-
-**So the idea is that if you have an API key from a web API provider, use it and define *mode.api*.** 
-
-With this mode, you can:
-
-- Use online templates stored by your supplier.
-- Use your own compiled templates passed as buffers.
-- Use Cliam default templates compiled on the fly.
-
-**If you don't have web API access, or because you meet a particular use case, use *mode.smtp*.**
-
-With this mode, you can:
-
-- Use your own compiled templates passed as buffers.
-- Use Cliam default templates compiled on the fly.
 
 <h2 id="examples">> Examples</h2>
 

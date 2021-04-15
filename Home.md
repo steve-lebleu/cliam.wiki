@@ -11,6 +11,8 @@ You can find here some current explanations about using of Cliam. Don't hesitate
 <dd>Success and error output definitions.</dd>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Transactions>Transactions</a></dt>
 <dd>How to configure cliamrc.json</dd>
+<dt><a href="https://github.com/konfer-be/cliam/wiki/Transactions">Transactions</a></dt>
+<dd>List and description of available transactions.</dd>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Use-cases">Use cases</a></dt>
 <dd>Current use cases configurations.</dd>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Web-API-or-SMTP-%3F">Web API or SMTP ?</a></dt>

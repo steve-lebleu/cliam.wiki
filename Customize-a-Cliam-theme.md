@@ -31,13 +31,15 @@ In the *.cliamrc.json* file, fill the exhaustive consumer options. Each of these
 }
 ```
 
-See []() to know more about fields constraints.
+See [validation files](https://github.com/konfer-be/cliam/tree/main/src/validations) to know more about fields constraints.
 
 ## > Send
 
-When you don't provides templates in *cliamrc.json*, and when you don't pass any *content*, system fallback on default templates and try to compile it on the fly.
+When you don't provides templates in *cliamrc.json*, and you don't pass any *content*, the system fallback on default templates and try to compile on the fly.
 
-So, you must define your data according to the transaction that you wish fire. By example, if you wish send a welcome email to an user, you must define following data request payload:
+So, the principal requirement is that you must define your data according to the transaction that you wish fire. 
+
+By example, if you wish send a welcome email to an user, you must define following data request payload:
 
 ```javascript
 {
@@ -52,4 +54,4 @@ So, you must define your data according to the transaction that you wish fire. B
 }
 ```
 
-See the [transactions page](https://github.com/konfer-be/cliam/wiki/Transactions) to learn more about payload settings.
+See [transactions page](https://github.com/konfer-be/cliam/wiki/Transactions) to learn more about payload settings.

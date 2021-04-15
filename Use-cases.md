@@ -1,6 +1,53 @@
 ## > Table of contents
 
+- [Use a custom transaction](#custom-transaction)
 - [Customize a default theme](#customize-theme)
+
+<h2 id="custom-transaction">> Use a custom transaction</h2>
+
+### 1rst step: link your template
+
+If you compile yourself your template, skip this step.
+
+Else, in *cliamrc.json*, add a template entry for your transaction:
+
+```json
+{
+  "mode": {
+    "api": {
+      "templates": {
+        "my.custom.transaction": "template-id"
+      }
+    }
+  }
+}
+```
+
+### 2nd step: subscribe
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Subscribe to your custom event ...
+
+Cliam.subscribe('my.custom.event');
+```
+
+### 3rd step: fire transaction and send email
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+  
+Cliam.emit('my.custom.event', data)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
+```
 
 <h2 id="customize-theme">> Customize a default theme</h2>
 

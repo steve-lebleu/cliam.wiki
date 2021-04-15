@@ -15,6 +15,6 @@ You can find here some current explanations about using of Cliam. Don't hesitate
 <dd>How to configure cliamrc.json</dd>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Use-cases">Use cases</a></dt>
 <dd>Current use cases configurations.</dd>
-<dt><a href="">Web API or SMTP ?</a></dt>
+<dt><a href="https://github.com/konfer-be/cliam/wiki/Web-API-or-SMTP-%3F">Web API or SMTP ?</a></dt>
 <dd>Pros and cons about API and SMTP transport modes.</dd>
 </dl>

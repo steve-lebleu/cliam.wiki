@@ -1,8 +1,8 @@
 You can use the provided default templates if you don't have.
 
-## > Configure
+## > Configure cliamrc.json
 
-In the *.cliamrc.json* file, fill the exhaustive consumer options. Each of these fields is required.
+In the *.cliamrc.json* file, fill the exhaustive consumer options. Each of these fields is required when you're using default templates.
 
 ```json
 {
@@ -31,13 +31,15 @@ In the *.cliamrc.json* file, fill the exhaustive consumer options. Each of these
 }
 ```
 
-See [validation files](https://github.com/konfer-be/cliam/tree/main/src/validations) to know more about fields constraints.
+See also:
+- [Cliamrc](https://github.com/konfer-be/cliam/wiki/Configuration) configuration instructions.
+- [Validation files](https://github.com/konfer-be/cliam/tree/main/src/validations) to know more about fields constraints.
 
-## > Send
+## > Send with adapted request payload
 
 When you don't provides templates in *cliamrc.json*, and you don't pass any *content*, the system fallback on default templates and try to compile on the fly.
 
-So, the principal requirement is that you must define your data according to the transaction that you wish fire. 
+So, the principal requirement is that you must define your *data* porperty according to the transaction that you wish fire. 
 
 By example, if you wish send a welcome email to an user, you must define following data request payload:
 

@@ -1,4 +1,4 @@
-Request payload can be very light according to different use cases.
+Globally, request payloads are light according to different use cases.
 
 ## > Table of contents
 

@@ -1,6 +1,6 @@
 Welcome to the Cliam wiki! 
 
-You can find here some current explanations about using of Cliam. Don't hesitate to join the Slack channel !
+You can find here some current explanations about using of Cliam. Don't hesitate to contact us if you see an error in the documenation, or in the code: we will fix that in the best delays ! Similarly, do not hesitate to participate in the development of the package, and in all cases join us on the Slack channel !
 
 <dl>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Configuration">Configuration</a></dt>

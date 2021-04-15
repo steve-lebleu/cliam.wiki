@@ -1,1 +1,0 @@
-<a href="mailto:support@cliam.email">support@cliam.email</a>

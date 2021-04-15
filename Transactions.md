@@ -24,6 +24,7 @@ Note that the default compiler is not available with custom transactions. In oth
   - [password.request](#password.request)
   - [password.updated](#password.updated)
 - [Custom transactions](#custom-transactions)
+- [Examples](#examples)
 
 <h2 id="default-transactions">> Default transactions</h2>
 
@@ -366,46 +367,8 @@ Should be fired as confirmation when user have modified her password.
 
 **The default compiler is not available with custom transactions. You will compile yourself your templates, or delegate the compilation to your API provider.**
 
-### 1rst step: link your template
+See [use a custom transaction](https://github.com/konfer-be/cliam/wiki/Use-cases#custom-transaction) for more informations about this use case.
 
-If you compile yourself your template, skip this step.
+<h2 id="examples">> Examples</h2>
 
-Else, in *cliamrc.json*, add a template entry for your transaction:
-
-```json
-{
-  "mode": {
-    "api": {
-      "templates": {
-        "my.custom.transaction": "template-id"
-      }
-    }
-  }
-}
-```
-
-### 2nd step: subscribe
-
-```javascript
-import { Cliam } from 'cliam';
-
-// Subscribe to your custom event ...
-
-Cliam.subscribe('my.custom.event');
-```
-
-### 3rd step: fire transaction and send email
-
-```javascript
-import { Cliam } from 'cliam';
-
-// Do some stuffs ...
-  
-Cliam.emit('my.custom.event', data)
-  .then(res => {
-    console.log('Email has been delivered: ', res);
-  })
-  .catch(err => {
-    console.log('Error while mail sending: ', err)
-  });
-```
+:point_right: See [use cases examples](https://github.com/konfer-be/cliam/wiki/Use-cases)

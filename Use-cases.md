@@ -278,7 +278,7 @@ Cliam.emit('user.welcome', payload)
 
 See [transactions](https://github.com/konfer-be/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
 
-<h2 id="custom-transaction">> Customization</h2>
+<h2 id="customization">> Customization</h2>
 
 <h3 id="custom-transaction">Using a custom transaction</h3>
 

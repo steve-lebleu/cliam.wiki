@@ -5,10 +5,10 @@ You can find here some current explanations about using of Cliam. Don't hesitate
 <dl>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Configuration">Configuration</a></dt>
 <dd>Object definition and how to configure cliamrc.json.</dd>
+<dt><a href="https://github.com/konfer-be/cliam/wiki/Inputs">Inputs</a></dt>
+<dd>Object definition and how to configure request payload.</dd>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Outputs">Outputs</a></dt>
 <dd>Success and error output definitions.</dd>
-<dt><a href="https://github.com/konfer-be/cliam/wiki/Request-payload">Request payloads</a></dt>
-<dd>Object definition and how to configure request payload.</dd>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Transactions>Transactions</a></dt>
 <dd>How to configure cliamrc.json</dd>
 <dt><a href="https://github.com/konfer-be/cliam/wiki/Use-cases">Use cases</a></dt>

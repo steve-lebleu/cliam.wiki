@@ -45,6 +45,7 @@ Some remarks about sandbox mode:
 
 - Mailgun sandbox mode requires that the domain must be sandboxXXX_YOUR_SANDBOX_DOMAIN_ID_XXX.mailgun.org.
 - Postmark open test@blackhole.postmarkapp.com as target address for your tests.
+- Sparkpost open @sparkpostbox.com as target domain for your tests.
 - Sendinblue don't expose any sandbox.
 
 ### consumer

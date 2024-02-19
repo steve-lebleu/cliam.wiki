@@ -5,17 +5,19 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 - [Resume properties](#resume-properties)
 - [Properties details](#properties-details)
   - [sandbox](#sandbox)
-  - [consumer](#consumer)
-  - [mode](#mode)
+  - [variables](#variables)
+  - [placeholders](#placeholders)
+  - [transporters](#transporters)
 - [Examples](#examples)
 
 <h2 id="resume-properties">> Resume properties</h2>
 
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
-| [ sandbox ]   | object        | active: boolean <br> from: object <br> to: object | Enable / disable sandbox mode <br> Sender settings <br> Recipient settings | true \| false <br> / <br> / | false <br> / <br> / |
-| consumer      | object        | domain: string <br> [ company: string ] <br> [ addresses: object ] <br> [ email: string ] <br> [ phone: string ] <br> [ location: object ] <br> [ theme: object] <br> [ socials: object[] ]  |  TLD <br> Company name <br> From & Reply-to settings <br> Brand email <br> Phone number <br> Physical address <br> Theme settings <br> Social networks | / <br> / <br> / <br> / <br> / <br> / <br> / <br> / |
-| mode          | object        | api: object \| smtp: object | Web API settings \| SMTP settings | / |
+| sandbox       | boolean       | / | Enable / disable sandbox mode   | false |
+| variables     | object        | domain: string <br> [ addresses: object ] |  TLD <br> From and Reply-to default addresses | / <br> / |
+| [ placeholders ]  | object    | [ company: object ] <br> [ theme: object ] | Values who's can be used as placeholders in Cliam default templates | / |
+| transporters | object[]       | id: string <br> mode: string <br> [provider]: string <br> auth: object <br> options: object | Unique id of the transporter <br /> Sending mode: api or smtp <br /> Name of the provider if mode api <br /> Credentials as API key or username/pwd <br /> Options according to the mode | / |
 
 <h2 id="properties-details">> Properties details</h2>
 
@@ -25,17 +27,7 @@ The sandbox property enable / disable a sandbox environment, and define the spec
 
 ```json
 {
-  "sandbox": {
-    "active": false,
-    "from": {
-      "name": "John Doe",
-      "email": "john.doe@example.com"
-    },
-    "to": {
-      "name": "George Moe",
-      "email": "george.moe@example.com"
-    }
-  }
+  "sandbox": true|false
 }
 ```
 
@@ -44,19 +36,19 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 **Some remarks about sandbox mode:**
 
 - Mailgun sandbox mode requires that the domain must be sandboxXXX_YOUR_SANDBOX_DOMAIN_ID_XXX.mailgun.org.
-- Postmark open test@blackhole.postmarkapp.com as target address for your tests.
+- Postmark open test@blackhole.postmarkapp.com as target address for your tests, and some other stub addresses if you want to test bouncing.
 - Sparkpost open @sparkpostbox.com as target domain for your tests.
 - Actually the only way to test SMTP is to define test credentials directly in cliamrc.json.
 
-### consumer
+### variables
 
 #### Basics
 
-If you compile yourself your templates, or if your external provider do that for you, the basic *consumer* property can keep very very light as well:
+Values needed for some transporters, in some situations.
 
 ```json
 {
-  "consumer": {
+  "variables": {
     "domain": "https://www.john-doe.com",
   }
 }
@@ -68,7 +60,7 @@ You can specify *from* and *reply-to* default informations in *addresses* proper
 
 ```json
 {
-  "consumer": {
+  "values": {
     "domain": "https://www.john-doe.com",
     "addresses": {
       "from": {
@@ -85,13 +77,13 @@ You can specify *from* and *reply-to* default informations in *addresses* proper
 ```
 This is not a requirement. When you put this information in cliamrc.json, you don't have to do it anymore during your queries, but you can. By example to manage a one shot case.
 
-#### With custom theme informations
+### placeholders
 
-However, if you wish to use the templates exposed by Cliam, then these will be compiled on the fly and you must provide some additional information:
+If you wish to use the templates exposed by Cliam, you'll need to fill the placeholders property.
 
 ```json
 {
-  "consumer": {
+  "placeholders": {
     "domain": "https://www.john-doe.com",
     "company": "John Doe Incorporated",
     "location": {
@@ -125,40 +117,53 @@ Property *socials* should be an array of objects for wich each entry name must b
 type SocialNetwork = 'github' | 'facebook' | 'twitter' | 'linkedin' | 'youtube' | 'instagram' | 'pinterest'
 ```
 
-### mode
+### transporters
 
-Mode property is required and can take only one value from *api* or *smtp* as mode of use. 
+The transporters property is required and can take all the transporters you want to use in your project, using *api* or *smtp*. 
 
 #### Web API
 
-If you work with a web API provider, you must indicates some informations about that, and your *mode* should look like this:
+If you work with a web API provider, your transporter should look like this:
 
 ```json
-{
-  "mode": {
-    "api": {
-      "name": "PROVIDER_NAME",
-      "credentials": {
-        "apiKey": "YOUR_API_KEY",
-        "token": "YOUR_PROVIDER_TOKEN"
+    {
+      "id": "unique-id-sendgrid-api",
+      "mode": "api",
+      "provider": "sendgrid",
+      "auth": {
+        "apiKey": "API_KEY"
       },
-      "templates" : {
-        "user.created": "YOUR_TEMPLATE_ID",
-        "user.registered": "YOUR_OTHER_TEMPLATE_ID",
+      "options": {
+        "templates": {
+          "default": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "event.subscribe": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "event.unsubscribe": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "event.updated": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "user.bye": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "user.confirm": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "user.contact": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "user.invite": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "user.progress": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "user.survey": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "user.welcome": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "order.invoice": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "order.progress": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "order.shipped": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "password.request": "d-321bb40f548e4db8a628b4d6464ebacc",
+          "password.updated": "d-321bb40f548e4db8a628b4d6464ebacc"
+        }
       }
-    }
-  }
-}
+    },
 ```
 
-Property *name* is required and must be one of following supported providers:
+Property *provider* is required and must be one of following supported providers:
 
 ```typescript
-type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'sendinblue' | 'postmark';
+type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'sendinblue' | 'postmark' | 'brevo';
 ```
-Property *mode.api.credentials.apiKey* is obviously required. *mode.api.credentials.token* - is required by Mailjet only.
+Property *auth.apiKey* is obviously required. *auth.apiSecret* - is required by Mailjet only.
 
-Property *mode.api.templates* is a map between Cliam transactional events and templates references from the provider. She's required if you wish use your provider templates. In this case, the key of a *templates* children property **must be** one of [supported transactions](https://github.com/konfer-be/cliam/wiki/Transactions) (it can be a custom transaction), or *default*. The value **must be** the reference of the template at your supplier.
+Property *options.templates* is a map between Cliam transactional events and templates references from the provider. She's required if you wish use your provider templates. In this case, the key of a *templates* children property **must be** one of [supported transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions) (it can be a custom transaction), or *default*. The value **must be** the reference of the template at your supplier.
 
 #### SMTP server
 
@@ -166,20 +171,22 @@ If you work with a SMTP server, your *mode* should look like this:
 
 ```json
 {
-  "mode": {
-    "smtp": {
-      "host": "mail.john-doe.com",
-      "port": 587,
-      "secure": false,
-      "username": "info@john-doe.com",
-      "password": "security is my priority"
+      "id": "unique-id-hosted-smtp",
+      "mode": "smtp",
+      "auth": {
+        "username": "USERNAME",
+        "password": "PASSWORD"
+      },
+      "options": {
+        "host": "mail.host.com",
+        "port": 587,
+        "secure": true
+      }
     }
-  }
-}
 ```
 
 All properties are required.
 
 <h2 id="examples">> Examples</h2>
 
-:point_right: See [use cases examples](https://github.com/konfer-be/cliam/wiki/Use-cases)
+:point_right: See [use cases examples](https://github.com/steve-lebleu/cliam/wiki/Use-cases)

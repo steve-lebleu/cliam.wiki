@@ -4,6 +4,7 @@ Globally, request payloads are light according to different use cases.
 
 - [Resume properties](#resume-properties)
 - [Properties details](#properties-details)
+  - [transporter](#transporter)
   - [compiler](#compiler)
   - [meta](#meta)
   - [data](#data)
@@ -14,12 +15,23 @@ Globally, request payloads are light according to different use cases.
 
 | Property      | Type          | Members | Description       | Values | Default |
 | ------------- |:-------------:| ------- | ----------------- | ------ | ------- |
+| [ transporter ]  | string        |         | Transporter id   | string | / |
 | [ compiler ]  | string        |         | Compiler to use   | provider\|self\|default | provider |
 | meta          | object        | subject: string <br> to: object[] <br> [ from: object ] <br> [ replyTo: object ]  |  Email subject <br> Recipients list <br> From address <br> Reply-to address  |  * <br> [ { email, name } ] <br /> { email, name } <br> { email, name } | / <br> / <br> *.cliamrc*  <br> *.cliamrc* |
 | [ data ]      | object        | *       | Data to compile   | * | / |
 | [ content]   | object[]      | *       | Compiled contents  | [ { type, value } ] | / |
 
 <h2 id="properties-details">> Properties details</h2>
+
+### transporter
+
+The transporter property is required to indicate which one of your transporters you want to use to send the mail. Give there the id property value of the transporter defined in cliamrc.json you want to use.
+
+```typescript
+{
+  transporter: String
+}
+```
 
 ### compiler
 

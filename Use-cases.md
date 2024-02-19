@@ -22,21 +22,34 @@ Most common use case is email sending with your API provider. For all examples b
 In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
 
 ```json
-{
-  "mode": {
-    "api": {
-      "name": "YOUR_PROVIDER_NAME",
-      "credentials": {
-        "apiKey": "YOUR_API_KEY",
-        "token": "YOUR_TOKEN_ONLY_IF_YOU_ARE_USING_MAILJET"
+    {
+      "id": "provider-api",
+      "mode": "api",
+      "provider": "mailgun",
+      "auth": {
+        "apiKey": "API_KEY"
       },
-      "templates": {
-        "user.welcome": "YOUR_TEMPLATE_ID_REFERENCE_AT_YOUR_PROVIDER",
-        "...": "..."
+      "options": {
+        "templates": {
+          "default": "welcome",
+          "event.subscribe": "welcome",
+          "event.unsubscribe": "welcome",
+          "event.updated": "welcome",
+          "user.bye": "welcome",
+          "user.confirm": "welcome",
+          "user.contact": "welcome",
+          "user.invite": "welcome",
+          "user.progress": "welcome",
+          "user.survey": "welcome",
+          "user.welcome": "welcome",
+          "order.invoice": "welcome",
+          "order.progress": "welcome",
+          "order.shipped": "welcome",
+          "password.request": "welcome",
+          "password.updated": "welcome"
+        }
       }
-    }
-  }
-}
+    },
 ```
 
 #### 2nd step: adapt your input, fire transaction and send email
@@ -47,6 +60,7 @@ import { Cliam } from 'cliam';
 // Do some stuffs ...
 
 const payload = {
+  transporter: 'provider-api',
   meta: {...},
   data: {...}
 };
@@ -67,17 +81,14 @@ Cliam.emit('user.welcome', payload)
 In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
 
 ```json
-{
-  "mode": {
-    "api": {
-      "name": "YOUR_PROVIDER_NAME",
-      "credentials": {
-        "apiKey": "YOUR_API_KEY",
-        "token": "YOUR_TOKEN_ONLY_IF_YOU_ARE_USING_MAILJET"
-      }
-    }
-  }
-}
+    {
+      "id": "provider-api",
+      "mode": "api",
+      "provider": "mailgun",
+      "auth": {
+        "apiKey": "API_KEY"
+      },
+    },
 ```
 
 #### 2nd step: adapt your input, fire transaction and send email
@@ -90,6 +101,7 @@ import { Cliam } from 'cliam';
 // Do some stuffs ...
 
 const payload = {
+  transporter: 'provider-api',
   meta: {...},
   content: [
     { type: 'text/html', value: '' }
@@ -118,17 +130,14 @@ The *content* property accept an object array as value:
 In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
 
 ```json
-{
-  "mode": {
-    "api": {
-      "name": "YOUR_PROVIDER_NAME",
-      "credentials": {
-        "apiKey": "YOUR_API_KEY",
-        "token": "YOUR_TOKEN_ONLY_IF_YOU_ARE_USING_MAILJET"
-      }
-    }
-  }
-}
+    {
+      "id": "provider-api",
+      "mode": "api",
+      "provider": "mailgun",
+      "auth": {
+        "apiKey": "API_KEY"
+      },
+    },
 ```
 
 #### 2nd step: adapt your input, fire transaction and send email
@@ -142,6 +151,7 @@ import { Cliam } from 'cliam';
 
 const payload = {
   compiler: 'default',
+  transporters: 'provider-api',
   meta: {...},
   data: {
     user: { 
@@ -179,15 +189,18 @@ In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, defi
 
 ```json
 {
-  "mode": {
-    "smtp": {
-      "host": "YOUR_SMTP_HOST",
-      "username": "YOUR_SMTP_USERNAME",
-      "password": "YOUR_SMTP_PASSWORD",
-      "port": "YOUR_SMTP_PORT",
-      "secure": true|false,
+      "id": "hosting-smtp",
+      "mode": "smtp",
+      "auth": {
+        "username": "USERNAME",
+        "password": "¨PASSWORD"
+      },
+      "options": {
+        "host": "mail.host.com",
+        "port": 587,
+        "secure": true
+      }
     }
-  }
 }
 ```
 
@@ -201,6 +214,7 @@ import { Cliam } from 'cliam';
 // Do some stuffs ...
 
 const payload = {
+  transporter: 'hosting-smtp',
   meta: {...},
   content: [
     { type: 'text/html', value: '' }
@@ -230,15 +244,18 @@ In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, defi
 
 ```json
 {
-  "mode": {
-    "smtp": {
-      "host": "YOUR_SMTP_HOST",
-      "username": "YOUR_SMTP_USERNAME",
-      "password": "YOUR_SMTP_PASSWORD",
-      "port": "YOUR_SMTP_PORT",
-      "secure": true|false,
+      "id": "hosting-smtp",
+      "mode": "smtp",
+      "auth": {
+        "username": "USERNAME",
+        "password": "¨PASSWORD"
+      },
+      "options": {
+        "host": "mail.host.com",
+        "port": 587,
+        "secure": true
+      }
     }
-  }
 }
 ```
 
@@ -253,6 +270,7 @@ import { Cliam } from 'cliam';
 
 const payload = {
   compiler: 'default',
+  transporter: 'hosting-smtp',
   meta: {...},
   data: {
     user: { 
@@ -276,41 +294,31 @@ Cliam.emit('user.welcome', payload)
   });
 ```
 
-See [transactions](https://github.com/konfer-be/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
+See [transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
 
 <h2 id="customization">> Customization</h2>
 
 <h3 id="custom-transaction">Using a custom transaction</h3>
 
+This option is not available with Cliam default templates, so with the compiler as default.
+
 #### 1rst step: link your template
 
 If you compile yourself your template, skip this step.
 
-Else, in *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, add a template entry for your transaction:
+Else, in *[cliamrc.json](https://github.com/steve-lebleu/cliam/wiki/Configuration)*, as option of your transporter, add a template entry for your transaction:
 
 ```json
 {
-  "mode": {
-    "api": {
+  "options": {
       "templates": {
         "my.custom.transaction": "template-id"
       }
     }
-  }
 }
 ```
 
-#### 2nd step: subscribe
-
-```javascript
-import { Cliam } from 'cliam';
-
-// Subscribe to your custom event ...
-
-Cliam.subscribe('my.custom.event');
-```
-
-#### 3rd step: fire transaction and send email
+#### 2nd step: fire transaction and send email
 
 ```javascript
 import { Cliam } from 'cliam';
@@ -335,30 +343,34 @@ You can use the provided default templates if you don't have.
 In the *[.cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)* file, fill the exhaustive consumer options. Each of these fields is required when you're using default templates.
 
 ```json
-{
-  "consumer": {
-    "company": "John Doe Incorporated",
-    "domain": "https://www.john-doe.com",
-    "location": {
-      "street": "Casino street",
-      "num": "7",
-      "zip": "10001",
-      "city": "New-York",
-      "country": "USA"
+  "placeholders": {
+    "company": {
+      "name": "My Company",
+      "url": "https://www.my-website.com",
+      "location": {
+        "street": "Baker street",
+        "num": "221B",
+        "zip": "NW1 6XE",
+        "city": "Marylebone",
+        "country": "United Kingdom"
+      },
+      "email": "contact@john-doe.com",
+      "phone": "+44 20 7224 3688",
+      "socials": [
+        {
+          "name": "github",
+          "url": "https://github.com/steve-lebleu/cliam"
+        }
+      ]
     },
-    "phone": "+18666148152",
-    "socials": [
-      { "name": "github", "url": "https://github.com/john-doe/" }
-    ],
     "theme": {
-      "logo": "https://www.john-doe.com/img/design/logo.png",
+      "logo": "https://cdn.konfer.be/images/cliam/assets/logo-cliam.png",
       "primaryColor": "5bd1d7",
       "secondaryColor": "348498",
       "tertiaryColor": "004d61",
       "quaternaryColor": "ff502f"
     }
-  }
-}
+  },
 ```
 
 See also:

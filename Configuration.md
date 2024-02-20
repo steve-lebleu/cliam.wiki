@@ -38,6 +38,8 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 - Mailgun sandbox mode requires that the domain must be sandboxXXX_YOUR_SANDBOX_DOMAIN_ID_XXX.mailgun.org.
 - Postmark open test@blackhole.postmarkapp.com as target address for your tests, and some other stub addresses if you want to test bouncing.
 - Sparkpost open @sparkpostbox.com as target domain for your tests.
+- Mailersend doesn't expose any sandbox
+- Mandril play with test api keys instead of separated environment
 - Actually the only way to test SMTP is to define test credentials directly in cliamrc.json.
 
 ### variables

@@ -1,4 +1,4 @@
-The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with the definition of this simple and small configuration file, and it's thanks to this way of doing things that it is so easy to work without change the implementation.
+This section describe the *.cliamrc.js* file structure.
 
 ## > Table of contents
 
@@ -15,7 +15,7 @@ The *.cliamrc.json* is the cornerstone of Cliam. Each implementation start with 
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
 | sandbox       | boolean       | / | Enable / disable sandbox mode   | false |
-| variables     | object        | domain: string <br> [ addresses: object ] |  TLD <br> From and Reply-to default addresses | / <br> / |
+| [ variables ]     | object        | domain: string <br> [ addresses: object ] |  TLD <br> From and Reply-to default addresses | / <br> / |
 | [ placeholders ]  | object    | [ company: object ] <br> [ theme: object ] | Values who's can be used as placeholders in Cliam default templates | / |
 | transporters | object[]       | id: string <br> mode: string <br> [provider]: string <br> auth: object <br> options: object | Unique id of the transporter <br /> Sending mode: api or smtp <br /> Name of the provider if mode api <br /> Credentials as API key or username/pwd <br /> Options according to the mode | / |
 
@@ -139,20 +139,8 @@ If you work with a web API provider, your transporter should look like this:
         "templates": {
           "default": "d-321bb40f548e4db8a628b4d6464ebacc",
           "event.subscribe": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "event.unsubscribe": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "event.updated": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "user.bye": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "user.confirm": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "user.contact": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "user.invite": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "user.progress": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "user.survey": "d-321bb40f548e4db8a628b4d6464ebacc",
           "user.welcome": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "order.invoice": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "order.progress": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "order.shipped": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "password.request": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "password.updated": "d-321bb40f548e4db8a628b4d6464ebacc"
+          ...
         }
       }
     },

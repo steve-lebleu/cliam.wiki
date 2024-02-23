@@ -14,7 +14,7 @@ This section describe the email payload structure.
 
 | Property      | Type          | Members | Description       | Values | Default |
 | ------------- |:-------------:| ------- | ----------------- | ------ | ------- |
-| [transporter] | string        |         | Transporter id   | string | 1st transporter found in array |
+| [transporterId] | string        |         | Transporter id   | string | 1st transporter found in array |
 | meta          | object        | subject: string <br> to: object[] <br> [from: object] <br> [replyTo: object] <br> [cc:object[]] <br> [bcc:object[]] <br> [attachments:object[]] |  Email subject <br> Recipients list <br> From address <br> Reply-to address <br> CC addresses <br> BCC addresses <br> Attachements | * <br> [{email,name}] <br /> {email,name} <br> {email,name} <br> [{email,name}] <br> [{email,name}] <br> [{}] | / <br> / <br> *.cliamrc*  <br> *.cliamrc* <br> / <br> / <br> /  |
 | [data]      | object        | *       | Data to compile   | * | / |
 | [content]   | object[]      | *       | Compiled contents  | [ { type, value } ] | / |
@@ -23,11 +23,14 @@ This section describe the email payload structure.
 
 ### transporter
 
-The transporter property is required to indicate which one of your transporters you want to use to send the mail. Give there the id property value of the transporter defined in cliamrc.json you want to use.
+The transporter property allows to indicate which one of your transporters you want to use to send the mail. Give there the transporter id defined in cliamrc.js.
+
+The property can be omitted, in this case we fallback on the first transporter found in the cliamrc.js file.
+
 
 ```typescript
 {
-  transporter: String
+  transporterId: String
 }
 ```
 

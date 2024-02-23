@@ -5,7 +5,6 @@ This section describe the email payload structure.
 - [Resume](#resume-properties)
 - [Properties details](#properties-details)
   - [transporter](#transporter)
-  - [compiler](#compiler)
   - [meta](#meta)
   - [data](#data)
   - [content](#content)
@@ -15,10 +14,10 @@ This section describe the email payload structure.
 
 | Property      | Type          | Members | Description       | Values | Default |
 | ------------- |:-------------:| ------- | ----------------- | ------ | ------- |
-| [ transporter ]  | string        |         | Transporter id   | string | / |
-| meta          | object        | subject: string <br> to: object[] <br> [ from: object ] <br> [ replyTo: object ]  |  Email subject <br> Recipients list <br> From address <br> Reply-to address  |  * <br> [ { email, name } ] <br /> { email, name } <br> { email, name } | / <br> / <br> *.cliamrc*  <br> *.cliamrc* |
-| [ data ]      | object        | *       | Data to compile   | * | / |
-| [ content]   | object[]      | *       | Compiled contents  | [ { type, value } ] | / |
+| [transporter] | string        |         | Transporter id   | string | 1st transporter found in array |
+| meta          | object        | subject: string <br> to: object[] <br> [from: object] <br> [replyTo: object]  |  Email subject <br> Recipients list <br> From address <br> Reply-to address  |  * <br> [{ email, name }] <br /> { email, name } <br> { email, name } | / <br> / <br> *.cliamrc*  <br> *.cliamrc* |
+| [data]      | object        | *       | Data to compile   | * | / |
+| [content]   | object[]      | *       | Compiled contents  | [ { type, value } ] | / |
 
 <h2 id="properties-details">> Properties details</h2>
 
@@ -40,23 +39,39 @@ The *meta* property defines the subject of the email, the sender, recipient and 
 {
   meta: {
     subject: String,
-    to: [{
-      name: String,
+    to: [String] || [{
+      name?: String,
       email: String
     }],
     from?: {
-      name: String,
+      name?: String,
       email: String
     },
     replyTo?: {
-      name: String,
+      name?: String,
       email: String
-    }
+    },
+    cc?: [String] || [{
+      name?: String,
+      email: String
+    }],
+    bcc?: [String] || [{
+      name?: String,
+      email: String
+    }],
+    attachments?: [
+      {
+        content: String, // Base64 encoded content
+        filename: String,
+        type?: String, // Mime-Type
+        disposition?: String, // inline || attachment
+      }
+    ]
   }
 }
 ```
 
-Fields *from* and *replyTo* are optionals and can be omitted if you have specified them in the *[.cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)* file. This way, you don't have to burden your payload with redundant data. Note that if you whish increase there default addresses, you have just to define it on the fly in the request payload.meta option.
+Fields *from* and *replyTo* are optionals and can be omitted if you have specified them in the *[.cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)* file. This way, you don't have to burden your payload with redundant data. Note that if you whish increase there default addresses, you have just to define it on the fly in the request payload.meta option.
 
 ### data
 
@@ -70,14 +85,14 @@ The *data* property allows you to define the variables you will use in your emai
 }
 ```
 
-In practice, you will need to do this in two cases:
+In practice, you will need to use this property in two cases:
 
-- You compile with 'provider'
-- You compile with 'default'
+- You delegate the template compilation to your web API provider, using templates.
+- You delegate the template compilation to Cliam, using default templates.
 
-In the first case, you define the template and its variables, so you know the expected payload.
+In the first case, you define the template and his variables, so you know the expected payload.
 
-In the second case, you use cliam templates. See the [transactions list](https://github.com/konfer-be/cliam/wiki/Transactions) to find more about expected payloads according to transactions.
+In the second case, you use Cliam templates. See the [transactions list](https://github.com/steve-lebleu/cliam/wiki/Transactions) to find more about expected payload according to each transaction.
 
 In a third case, you will not need to do with *data* property when you compile with 'self', since you compile your own content. In this case, see the *content* section below.
 
@@ -104,4 +119,4 @@ Note that the plain text version is not required, and if she's omitted we genera
 
 <h2 id="examples">> Examples</h2>
 
-:point_right: See [use cases examples](https://github.com/steve-lebleu/cliam/wiki/Use-cases).
+:point_right: See [use cases examples](https://github.com/steve-lebleu/cliam/wiki/Use-cases-&-concrete-examples).

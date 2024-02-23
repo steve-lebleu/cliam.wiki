@@ -24,7 +24,6 @@ Note that the default compiler is not available with custom transactions. In oth
   - [password.request](#password-request)
   - [password.updated](#password-updated)
 - [Custom transactions](#custom-transactions)
-- [Examples](#examples)
 
 <h2 id="default-transactions">> Default transactions</h2>
 

@@ -1,3 +1,5 @@
+This section describe the email response format.
+
 Here you don't have to do with volatile and/or polymorphic responses.
 
 ## > Table of contents

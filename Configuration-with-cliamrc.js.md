@@ -15,8 +15,8 @@ This section describe the *.cliamrc.js* file structure.
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
 | sandbox       | boolean       | / | Enable / disable sandbox mode   | false |
-| [ variables ]     | object        | domain: string <br> [ addresses: object ] |  TLD <br> From and Reply-to default addresses | / <br> / |
-| [ placeholders ]  | object    | [ company: object ] <br> [ theme: object ] | Values who's can be used as placeholders in Cliam default templates | / |
+| [variables]     | object        | domain: string <br> [ addresses: object ] |  TLD <br> From and Reply-to default addresses | / <br> / |
+| [placeholders]  | object    | [ company: object ] <br> [ theme: object ] | Values who's can be used as placeholders in Cliam default templates | / |
 | transporters | object[]       | id: string <br> mode: string <br> [provider]: string <br> auth: object <br> options: object | Unique id of the transporter <br /> Sending mode: api or smtp <br /> Name of the provider if mode api <br /> Credentials as API key or username/pwd <br /> Options according to the mode | / |
 
 <h2 id="properties-details">> Properties details</h2>
@@ -165,7 +165,3 @@ If you work with a SMTP server, your *mode* should look like this:
 ```
 
 All properties are required.
-
-<h2 id="examples">> Examples</h2>
-
-:point_right: See [use cases examples](https://github.com/steve-lebleu/cliam/wiki/Use-cases)

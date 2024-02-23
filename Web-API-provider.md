@@ -55,7 +55,7 @@ Cliam.mail('user.welcome', payload)
 
 <h2 id="send-with-web-api-and-your-template">Using your own template</h2>
 
-#### 1rst step: configure .cliamrc.json
+#### 1rst step: configure .cliamrc.js
 
 In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
 

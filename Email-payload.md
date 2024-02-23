@@ -1,10 +1,8 @@
 This section describe the email payload structure.
 
-Globally, request payloads are light according to different use cases.
-
 ## > Table of contents
 
-- [Resume properties](#resume-properties)
+- [Resume](#resume-properties)
 - [Properties details](#properties-details)
   - [transporter](#transporter)
   - [compiler](#compiler)

@@ -3,13 +3,13 @@ This section describe the email response format.
 ## > Table of contents
 
 - [Error](#error)
-  - [Bootstrapping discarded](#bootstrapping-discarded)
+  - [Bootstrap discarded](#bootstrap-discarded)
   - [Process error](#process-error)
 - [Success](#success)
 
 <h2 id="error">> Error</h2>
 
-<h3 id="bootstrapping-discarded">Bootstrapping discarded</h3>
+<h3 id="bootstrap-discarded">Bootstrap discarded</h3>
 
 If your *.cliamrc.js* contains some errors, the process is exited with code 0 and explicit error message:
 
@@ -29,7 +29,7 @@ Returned error have always the same format, regardless used mode or provider:
 }
 ```
 
-#### As validation error
+#### Validation error
 
 ```javascript
 {
@@ -39,7 +39,7 @@ Returned error have always the same format, regardless used mode or provider:
 }
 ```
 
-#### As sending error
+#### Sending error
 
 ```javascript
 {
@@ -51,7 +51,7 @@ Returned error have always the same format, regardless used mode or provider:
 
 <h2 id="success">> Success</h2>
 
-Returned success response have always the same format, regardless used mode or provider:
+Returned success response has always the same format, regardless used mode or provider:
 
 ```javascript
 {

@@ -13,6 +13,4 @@ Similarly, do not hesitate to participate to the development of the package, and
 <dd>List and description of available transactions.</dd>
 <dt><a href="https://github.com/steve-lebleu/cliam/wiki/Use-cases-&-concrete-examples">Use cases & concrete examples</a></dt>
 <dd>Current use cases configurations.</dd>
-<dt><a href="https://github.com/steve-lebleu/cliam/wiki/Web-API-or-SMTP-%3F">Web API or SMTP ?</a></dt>
-<dd>Pros and cons about API and SMTP transport modes.</dd>
 </dl>

@@ -61,9 +61,10 @@ Returned success response have always the same format, regardless used mode or p
   uri: 'https://www.provider.com/send/email',
   timestamp: 213456854,
   headers: {},
-  messageId: '<2e89cb3a-9b82-6dc3-9b08-485050d3a2ac@example.com>'
+  messageId: '<2e89cb3a-9b82-6dc3-9b08-485050d3a2ac@example.com>',
   body: { from: 'george.moe@example.com', to: [ 'john.doe@example.com' ] },
   statusCode: 202,
   statusMessage: '250 2.0.0 Ok: queued as 4F6wl33N22zlh8T2',
 }
 ```
+ℹ️ Regarding the provider, some properties can be null.

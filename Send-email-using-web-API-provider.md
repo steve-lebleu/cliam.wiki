@@ -8,9 +8,9 @@ Most common use case is email sending with your API provider. For all examples b
 - [Using your own template](#send-with-web-api-and-your-template)
 - [Using cliam template](#send-with-web-api-and-cliam-template)
 
-<h2 id="send-with-web-api-template">Using provider template</h2>
+<h2 id="send-with-web-api-template">> Using provider template</h2>
 
-#### 1rst step: configure .cliamrc.js
+Configure .cliamrc.js
 
 In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
 
@@ -31,7 +31,7 @@ In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-clia
     },
 ```
 
-#### 2nd step: adapt your input, fire transaction and send email
+Adapt your input, fire transaction and send email:
 
 ```javascript
 import { Cliam } from 'cliam';
@@ -53,9 +53,9 @@ Cliam.mail('user.welcome', payload)
   });
 ```
 
-<h2 id="send-with-web-api-and-your-template">Using your own template</h2>
+<h2 id="send-with-web-api-and-your-template">> Using your own template</h2>
 
-#### 1rst step: configure .cliamrc.js
+Configure .cliamrc.js:
 
 In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
 
@@ -70,7 +70,7 @@ In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-clia
     },
 ```
 
-#### 2nd step: adapt your input, fire transaction and send email
+Adapt your input, fire transaction and send email:
 
 The only thing that you must do, is to fill the *content* property instead of *data* in your payload. 
 
@@ -102,9 +102,9 @@ The *content* property accept an object array as value:
 - Max 2 objects (type text/html and type text/plain).
 - Type text/plain is optionnal and will be generated from text/html if not present.
 
-<h2 id="send-with-web-api-and-cliam-template">Using cliam template</h2>
+<h2 id="send-with-web-api-and-cliam-template">> Using cliam template</h2>
 
-#### 1rst step: configure .cliamrc.js
+Configure .cliamrc.js:
 
 In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
 
@@ -119,7 +119,7 @@ In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-clia
     },
 ```
 
-#### 2nd step: adapt your input, fire transaction and send email
+Adapt your input, fire transaction and send email:
 
 ```javascript
 import { Cliam } from 'cliam';

@@ -1,12 +1,12 @@
 This section deescribes the email sending using web API provder through concrete examples.
 
+Most common use case is email sending with your API provider. For all examples below, we start with the idea to send a welcome email.
+
 ## > Table of contents
 
 - [Using provider template](#send-with-web-api-template)
 - [Using your own template](#send-with-web-api-and-your-template)
 - [Using cliam template](#send-with-web-api-and-cliam-template)
-
-Most common use case is email sending with your API provider. For all examples below, we start with the idea to send a welcome email to an user.
 
 <h2 id="send-with-web-api-template">Using provider template</h2>
 

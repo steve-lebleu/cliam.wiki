@@ -2,11 +2,17 @@ This section describes how to customize your branding by overriding the default 
 
 It's useful when you don't compile your template yourself, and don't have templates defined at the web API provider side.
 
-ℹ️ Default templates are limited to the default transactions available.
+ℹ️ Default templates are limited to the [default transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions).
 
-In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)* file, fill in the **placeholder** property. Each of these fields is required when you're using default templates.
+## Cliamrc setup
+
+In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)* file...
+
+1. Fill in the **placeholder** property. Each of these fields is required when you're using default templates.
+2. Setup a transporter without defined templates
 
 ```json
+{
   "placeholders": {
     "company": {
       "name": "My Company",
@@ -35,9 +41,27 @@ In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with
       "quaternaryColor": "ff502f"
     }
   },
+  "transporters" : [
+    {
+      id: 'transporter-id',
+      mode: 'api',
+      provider: 'mandrill'
+      auth: {
+        apiKey: 'API_KEY'
+      },
+      options: {
+        templates: null
+      }
+    }
+  ]
+}
 ```
 
-That's all ! Now to use the default templates, when you do a mail request you just need to provide a data property without any template defined on your transporter.
+That's all about the configuration! 
+
+## Example
+
+Now to use the default templates when you do a mail request, you just need to provide a data property which contains the variables to use in the template.
 
 ```javascript
 import { Cliam } from 'cliam';
@@ -62,6 +86,4 @@ Cliam.mail('my.event', payload )
   }
 ```
 
-Indeed, when you don't provides templates in *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, and you don't pass any *content*, the system fallback on default templates and try to compile them on the fly if the event is supported.
-
-👉 See *[default transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions)* to check wich events are available in the basic setup.
+When you don't provides templates in *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, and you don't pass any *content*, the system fallback on default templates and try to compile them on the fly if the event is supported.

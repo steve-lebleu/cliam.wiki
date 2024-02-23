@@ -53,7 +53,7 @@ const payload = {
   }
 };
   
-Cliam.mail('my.event', data)
+Cliam.mail('my.event', payload )
   .then(res => {
     console.log('Email has been delivered: ', res);
   })

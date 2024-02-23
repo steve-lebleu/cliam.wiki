@@ -4,7 +4,7 @@ It's useful when you don't compile your template yourself, and don't have templa
 
 ℹ️ Default templates are limited to the [default transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions).
 
-## Cliamrc setup
+## Configuration
 
 In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)* file...
 
@@ -59,7 +59,7 @@ In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with
 
 That's all about the configuration! 
 
-## Example
+## Usage
 
 Now to use the default templates when you do a mail request, you just need to provide a data property which contains the variables to use in the template.
 

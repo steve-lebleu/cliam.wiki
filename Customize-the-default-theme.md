@@ -4,9 +4,7 @@ It's useful when you don't compile your template yourself, and don't have templa
 
 ℹ️ Default templates are limited to the default transactions available.
 
-## Configure cliamrc.js with placeholders
-
-In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)* file, fill in the placeholder property. Each of these fields is required when you're using default templates.
+In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)* file, fill in the **placeholder** property. Each of these fields is required when you're using default templates.
 
 ```json
   "placeholders": {

@@ -85,5 +85,3 @@ Cliam.mail('my.event', payload )
     console.log('Error while mail sending: ', err)
   }
 ```
-
-When you don't provides templates in *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, and you don't pass any *content*, the system fallback on default templates and try to compile them on the fly if the event is supported.

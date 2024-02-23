@@ -1,7 +1,6 @@
-Welcome to the Cliam wiki! 
-
-You can find here some current explanations about using of Cliam. Don't hesitate to contact us if you see an error in the documenation, or in the code. 
-Similarly, do not hesitate to participate in the development of the package, and in all cases join us on the Slack channel !
+You can find here some explanations about Cliam. Don't hesitate to contact us if you need more information.
+ 
+Similarly, do not hesitate to participate to the development of the package, and to join us on the Slack channel.
 
 <dl>
 <dt><a href="https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js">Configuration with cliamrc.js</a></dt>

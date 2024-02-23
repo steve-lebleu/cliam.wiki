@@ -334,4 +334,34 @@ Should be fired as confirmation when user have modified her password.
 
 **The default compiler is not available with custom transactions. You will compile yourself your templates, or delegate the compilation to your API provider.**
 
-See [use a custom transaction](https://github.com/konfer-be/cliam/wiki/Use-cases#custom-transaction) for more informations about this use case.
+Map your template
+
+If you compile yourself your template, skip this step.
+
+Else, in *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, as option of your transporter, add a template entry for your transaction:
+
+```json
+{
+  "options": {
+      "templates": {
+        "my.custom.transaction": "template-id"
+      }
+    }
+}
+```
+
+Fire transaction and send email:
+
+```javascript
+import { Cliam } from 'cliam';
+
+// Do some stuffs ...
+  
+Cliam.mail('my.custom.event', data)
+  .then(res => {
+    console.log('Email has been delivered: ', res);
+  })
+  .catch(err => {
+    console.log('Error while mail sending: ', err)
+  });
+```

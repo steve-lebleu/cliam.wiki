@@ -1,3 +1,5 @@
+This section the describe main use cases through concrete examples of combinations.
+
 ## > Table of contents
 
 - [Send with web API provider](#send-with-web-api)

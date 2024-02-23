@@ -17,9 +17,9 @@ Most common use case is email sending with your API provider. For all examples b
 
 <h3 id="send-with-web-api-template">Using provider template</h3>
 
-#### 1rst step: configure .cliamrc.json
+#### 1rst step: configure .cliamrc.js
 
-In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
 
 ```json
     {
@@ -31,22 +31,8 @@ In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, defi
       },
       "options": {
         "templates": {
-          "default": "welcome",
-          "event.subscribe": "welcome",
-          "event.unsubscribe": "welcome",
-          "event.updated": "welcome",
-          "user.bye": "welcome",
-          "user.confirm": "welcome",
-          "user.contact": "welcome",
-          "user.invite": "welcome",
-          "user.progress": "welcome",
-          "user.survey": "welcome",
+          "default": "default",
           "user.welcome": "welcome",
-          "order.invoice": "welcome",
-          "order.progress": "welcome",
-          "order.shipped": "welcome",
-          "password.request": "welcome",
-          "password.updated": "welcome"
         }
       }
     },
@@ -65,7 +51,7 @@ const payload = {
   data: {...}
 };
 
-Cliam.emit('user.welcome', payload)
+Cliam.mail('user.welcome', payload)
   .then(res => {
     console.log('Email has been delivered: ', res);
   })
@@ -78,7 +64,7 @@ Cliam.emit('user.welcome', payload)
 
 #### 1rst step: configure .cliamrc.json
 
-In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
 
 ```json
     {
@@ -108,7 +94,7 @@ const payload = {
   ]
 };
   
-Cliam.emit('user.welcome', payload)
+Cliam.mail('user.welcome', payload)
   .then(res => {
     console.log('Email has been delivered: ', res);
   })
@@ -125,9 +111,9 @@ The *content* property accept an object array as value:
 
 <h3 id="send-with-web-api-and-cliam-template">Using cliam template</h3>
 
-#### 1rst step: configure .cliamrc.json
+#### 1rst step: configure .cliamrc.js
 
-In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
 
 ```json
     {
@@ -142,15 +128,12 @@ In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, defi
 
 #### 2nd step: adapt your input, fire transaction and send email
 
-Set the *compiler* property to 'default' in your payload, and assign values with the structure that goes well in *data* property:
-
 ```javascript
 import { Cliam } from 'cliam';
 
 // Do some stuffs ...
 
 const payload = {
-  compiler: 'default',
   transporters: 'provider-api',
   meta: {...},
   data: {
@@ -166,7 +149,7 @@ const payload = {
   }
 };
   
-Cliam.emit('user.welcome', payload)
+Cliam.mail('user.welcome', payload)
   .then(res => {
     console.log('Email has been delivered: ', res);
   })
@@ -175,7 +158,7 @@ Cliam.emit('user.welcome', payload)
   });
 ```
 
-See [transactions](https://github.com/konfer-be/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
+See [transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
 
 <h2 id="send-with-smtp">> Send with SMTP</h2>
 
@@ -183,9 +166,9 @@ Other common way to send email is to use directly a SMTP server.
 
 <h3 id="send-with-smtp-and-your-template">Using your own template</h3>
 
-#### 1rst step: configure .cliamrc.json
+#### 1rst step: configure .cliamrc.js
 
-In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *smtp*:
+In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration)*, define *mode* property with *smtp*:
 
 ```json
 {
@@ -221,7 +204,7 @@ const payload = {
   ]
 };
   
-Cliam.emit('user.welcome', payload)
+Cliam.mail('user.welcome', payload)
   .then(res => {
     console.log('Email has been delivered: ', res);
   })
@@ -238,9 +221,9 @@ The *content* property accept an object array as value:
 
 <h3 id="send-with-smtp-and-cliam-template">Using cliam template</h3>
 
-#### 1rst step: configure .cliamrc.json
+#### 1rst step: configure .cliamrc.js
 
-In *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *smtp*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *smtp*:
 
 ```json
 {
@@ -285,7 +268,7 @@ const payload = {
   }
 };
   
-Cliam.emit('user.welcome', payload)
+Cliam.mail('user.welcome', payload)
   .then(res => {
     console.log('Email has been delivered: ', res);
   })
@@ -306,7 +289,7 @@ This option is not available with Cliam default templates, so with the compiler 
 
 If you compile yourself your template, skip this step.
 
-Else, in *[cliamrc.json](https://github.com/steve-lebleu/cliam/wiki/Configuration)*, as option of your transporter, add a template entry for your transaction:
+Else, in *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration)*, as option of your transporter, add a template entry for your transaction:
 
 ```json
 {
@@ -338,9 +321,9 @@ Cliam.emit('my.custom.event', data)
 
 You can use the provided default templates if you don't have.
 
-#### 1rst step: configure cliamrc.json
+#### 1rst step: configure cliamrc.js
 
-In the *[.cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)* file, fill the exhaustive consumer options. Each of these fields is required when you're using default templates.
+In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)* file, fill the exhaustive consumer options. Each of these fields is required when you're using default templates.
 
 ```json
   "placeholders": {
@@ -374,8 +357,8 @@ In the *[.cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)* 
 ```
 
 See also:
-- [Cliamrc](https://github.com/konfer-be/cliam/wiki/Configuration) configuration instructions.
-- [Validation files](https://github.com/konfer-be/cliam/tree/main/src/validations) to know more about fields constraints.
+- [Cliamrc](https://github.com/steve-lebleu/cliam/wiki/Configuration) configuration instructions.
+- [Validation files](https://github.com/steve-lebleu/cliam/tree/main/src/validations) to know more about fields constraints.
 
 #### 2nd step: adapt your request payload
 
@@ -397,7 +380,7 @@ By example, if you wish send a welcome email to an user, you must define followi
 }
 ```
 
-Note that when you don't provides templates in *[cliamrc.json](https://github.com/konfer-be/cliam/wiki/Configuration)*, and you don't pass any *content*, the system fallback on default templates and try to compile on the fly.
+Note that when you don't provides templates in *[cliamrc.json](https://github.com/steve-lebleu/cliam/wiki/Configuration)*, and you don't pass any *content*, the system fallback on default templates and try to compile on the fly.
 
 #### 3rd step: fire transaction and send email
 
@@ -406,7 +389,7 @@ import { Cliam } from 'cliam';
 
 // Do some stuffs ...
   
-Cliam.emit('my.event', data)
+Cliam.mail('my.event', data)
   .then(res => {
     console.log('Email has been delivered: ', res);
   })
@@ -415,4 +398,4 @@ Cliam.emit('my.event', data)
   });
 ```
 
-See [transactions page](https://github.com/konfer-be/cliam/wiki/Transactions) to learn more about payload settings.
+See [transactions page](https://github.com/steve-lebleu/cliam/wiki/Transactions) to learn more about payload settings.

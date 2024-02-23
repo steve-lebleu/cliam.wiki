@@ -1,7 +1,5 @@
 This section describe the email response format.
 
-Here you don't have to do with volatile and/or polymorphic responses.
-
 ## > Table of contents
 
 - [Error](#error)
@@ -13,10 +11,10 @@ Here you don't have to do with volatile and/or polymorphic responses.
 
 <h3 id="bootstrapping-discarded">Bootstrapping discarded</h3>
 
-If your *.cliamrc.json* contains some errors, the process is exited with code 0 and explicit error message:
+If your *.cliamrc.js* contains some errors, the process is exited with code 0 and explicit error message:
 
 ```shell
-> Error in .cliamrc.json: "consumer.name" is not allowed
+> Error in .cliamrc.js: "consumer.name" is not allowed
 ```
 
 <h3 id="process-error">Process error</h3>
@@ -57,14 +55,15 @@ Returned success response have always the same format, regardless used mode or p
 
 ```javascript
 {
-  accepted: [ 'john.doe@example.com' ],
-  uri: null,
-  httpVersion: null,
-  headers: null,
-  method: 'POST',
+  mode: 'api',
+  provider: 'sendgrid',
+  server: 'apache',
+  uri: 'https://www.provider.com/send/email',
+  timestamp: 213456854,
+  headers: {},
+  messageId: '<2e89cb3a-9b82-6dc3-9b08-485050d3a2ac@example.com>'
   body: { from: 'george.moe@example.com', to: [ 'john.doe@example.com' ] },
   statusCode: 202,
   statusMessage: '250 2.0.0 Ok: queued as 4F6wl33N22zlh8T2',
-  messageId: '<2e89cb3a-9b82-6dc3-9b08-485050d3a2ac@example.com>'
 }
 ```

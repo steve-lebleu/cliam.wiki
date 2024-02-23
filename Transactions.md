@@ -36,8 +36,6 @@ The example payloads shown here are **strictly required if you want to use the d
 
 He's used as fallback when you fire a non existing transaction, or intentionaly when you fire 'default'.  This is useful if the message you need to send is short and conventional.
 
-#### Payload
-
 ```typescript
 {
   user: { 
@@ -55,8 +53,6 @@ He's used as fallback when you fire a non existing transaction, or intentionaly 
 <h3 id="event-subscribe">event.subscribe</h3>
 
 Should be fired when a user subscribe to an event.
-
-#### Payload
 
 ```typescript
 {
@@ -76,8 +72,6 @@ Should be fired when a user subscribe to an event.
 
 Should be fired when a user unsubscribe from an event.
 
-#### Payload
-
 ```typescript
 {
   user: { 
@@ -95,8 +89,6 @@ Should be fired when a user unsubscribe from an event.
 <h3 id="event-updated">event.updated</h3>
 
 Should be fired when an event is updated.
-
-#### Payload
 
 ```typescript
 {
@@ -116,8 +108,6 @@ Should be fired when an event is updated.
 
 Can be fired when a user close her account
 
-#### Payload
-
 ```typescript
 {
   user: { 
@@ -135,8 +125,6 @@ Can be fired when a user close her account
 <h3 id="user-confirm">user.confirm</h3>
 
 Should be fired when a user must confirm her subscription.
-
-#### Payload
 
 ```typescript
 {
@@ -156,8 +144,6 @@ Should be fired when a user must confirm her subscription.
 
 Should be fired when a user contact you, or when you contact a user.
 
-#### Payload
-
 ```typescript
 {
   from: { 
@@ -175,8 +161,6 @@ Should be fired when a user contact you, or when you contact a user.
 <h3 id="user-invite">user.invite</h3>
 
 Should be fired when a user invite another user.
-
-#### Payload
 
 ```typescript
 {
@@ -197,8 +181,6 @@ Should be fired when a user invite another user.
 
 Can be fired at each step of a complexe registration process.
 
-#### Payload
-
 ```typescript
 {
   progress: Number,
@@ -213,8 +195,6 @@ Can be fired at each step of a complexe registration process.
 
 Can be fired when you wish ask an opinion about a particular subject.
 
-#### Payload
-
 ```typescript
 {
   sentence: String,
@@ -225,8 +205,6 @@ Can be fired when you wish ask an opinion about a particular subject.
 <h3 id="user-welcome">user.welcome</h3>
 
 Should be fired when a user has confirmed her subscription
-
-#### Payload
 
 ```typescript
 {
@@ -245,8 +223,6 @@ Should be fired when a user has confirmed her subscription
 <h3 id="order-invoice">order.invoice</h3>
 
 Should be fired when you send an invoice to the customer.
-
-#### Payload
 
 ```typescript
 {
@@ -280,8 +256,6 @@ Should be fired when you send an invoice to the customer.
 
 Should be fired when an order pass a step in your shipping process.
 
-#### Payload
-
 ```typescript
 {
   order: {
@@ -299,8 +273,6 @@ Should be fired when an order pass a step in your shipping process.
 <h3 id="order-shipped">> order.shipped</h3>
 
 Should be fired when the order has been delivered.
-
-#### Payload
 
 ```typescript
 {
@@ -327,8 +299,6 @@ Should be fired when the order has been delivered.
 
 Should be fired when a user request a new password (typicaly when he's forgotten her password).
 
-#### Payload
-
 ```typescript
 {
   user: { 
@@ -346,8 +316,6 @@ Should be fired when a user request a new password (typicaly when he's forgotten
 <h3 id="password-updated">password.updated</h3>
 
 Should be fired as confirmation when user have modified her password.
-
-#### Payload
 
 ```typescript
 {
@@ -368,7 +336,3 @@ Should be fired as confirmation when user have modified her password.
 **The default compiler is not available with custom transactions. You will compile yourself your templates, or delegate the compilation to your API provider.**
 
 See [use a custom transaction](https://github.com/konfer-be/cliam/wiki/Use-cases#custom-transaction) for more informations about this use case.
-
-<h2 id="examples">> Examples</h2>
-
-:point_right: See [use cases examples](https://github.com/konfer-be/cliam/wiki/Use-cases)

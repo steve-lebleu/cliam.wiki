@@ -1,16 +1,13 @@
-You can find here some explanations about Cliam. Don't hesitate to contact us if you need more information.
- 
-Similarly, do not hesitate to participate to the development of the package, and to join us on the Slack channel.
+You can find here some explanations about Cliam. Don't hesitate to contact us or to join us on the Slack channel if you need more information.
 
-<dl>
-<dt><a href="https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js">Configuration with cliamrc.js</a></dt>
-<dd>Object definition and how to configure cliamrc.js.</dd>
-<dt><a href="https://github.com/steve-lebleu/cliam/wiki/Email-payload">Email payload</a></dt>
-<dd>Object definition and how to configure request payload.</dd>
-<dt><a href="https://github.com/steve-lebleu/cliam/wiki/Email-response">Email response</a></dt>
-<dd>Success and error output definitions.</dd>
-<dt><a href="https://github.com/steve-lebleu/cliam/wiki/Transactions">Transactions</a></dt>
-<dd>List and description of available transactions.</dd>
-<dt><a href="https://github.com/steve-lebleu/cliam/wiki/Use-cases-&-concrete-examples">Use cases & concrete examples</a></dt>
-<dd>Current use cases configurations.</dd>
-</dl>
+## > What's up there ?
+
+- <a href="https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js">Configuration through cliamrc.js</a>
+- Email
+  - <a href="https://github.com/steve-lebleu/cliam/wiki/Email-payload">Payload</a>
+  - <a href="https://github.com/steve-lebleu/cliam/wiki/Email-response">Response</a>
+  - <a href="https://github.com/steve-lebleu/cliam/wiki/Transactions">Transactions</a>
+- Send an email
+  - <a href="https://github.com/steve-lebleu/cliam/wiki/Send-email-using-smtp">Using SMTP</a>
+  - <a href="https://github.com/steve-lebleu/cliam/wiki/Send-email-using-web-API-provider">Using a web API</a>
+- <a href="https://github.com/steve-lebleu/cliam/wiki/Default-templates-customization">Customize default theme</a>

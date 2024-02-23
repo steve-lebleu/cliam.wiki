@@ -8,6 +8,6 @@ You can find here some explanations about Cliam. Don't hesitate to contact us or
 - Send an email
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Email-payload">Payload</a>
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Email-response">Response</a>
-  - <a href="https://github.com/steve-lebleu/cliam/wiki/Transactions">Transactions</a>
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Send-email-using-smtp">Using SMTP</a>
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Send-email-using-web-API-provider">Using a web API</a>
+  - <a href="https://github.com/steve-lebleu/cliam/wiki/Transactions">Transactions</a>

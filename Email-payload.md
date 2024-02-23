@@ -2,14 +2,14 @@ This section describe the email payload structure.
 
 ## > Table of contents
 
-- [Resume](#resume-properties)
+- [Resume](#properties-resume)
 - [Properties details](#properties-details)
   - [transporter](#transporter)
   - [meta](#meta)
   - [data](#data)
   - [content](#content)
 
-<h2 id="resume-properties">> Resume properties</h2>
+<h2 id="properties-resume">> Properties resume</h2>
 
 | Property      | Type          | Members | Description       | Values | Default |
 | ------------- |:-------------:| ------- | ----------------- | ------ | ------- |
@@ -20,7 +20,7 @@ This section describe the email payload structure.
 
 <h2 id="properties-details">> Properties details</h2>
 
-### transporter
+### transporterId
 
 The transporter property allows to indicate which one of your transporters you want to use to send the mail. Give there the transporter id defined in cliamrc.js.
 

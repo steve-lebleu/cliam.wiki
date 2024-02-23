@@ -8,7 +8,6 @@ This section describe the email payload structure.
   - [meta](#meta)
   - [data](#data)
   - [content](#content)
-- [Examples](#examples)
 
 <h2 id="resume-properties">> Resume properties</h2>
 
@@ -119,7 +118,3 @@ In practice, you will need to use this property in only one case:
 You can pass an array of two elements maximum, in which each element contains a type and a value property. The type property must be defined with 'plain/text' or 'text/html', and value contains the compiled content, in plain text or HTML.
 
 Note that the plain text version is not required, and if she's omitted we generate one from the HTML content.
-
-<h2 id="examples">> Examples</h2>
-
-:point_right: See [use cases examples](https://github.com/steve-lebleu/cliam/wiki/Use-cases-&-concrete-examples).

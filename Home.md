@@ -2,7 +2,7 @@ You can find here some explanations about Cliam. Don't hesitate to contact us or
 
 ## > What's up there ?
 
-- Configuration
+- Setup your Cliam
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js">Configuration through cliamrc.js</a>
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Default-templates-customization">Customize default theme</a>
 - Send an email

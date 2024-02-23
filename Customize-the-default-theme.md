@@ -43,14 +43,14 @@ In the *[.cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with
   },
   "transporters" : [
     {
-      id: 'transporter-id',
-      mode: 'api',
-      provider: 'mandrill'
-      auth: {
-        apiKey: 'API_KEY'
+      "id": "transporter-id",
+      "mode": "api",
+      "provider": "mandrill"
+      "auth": {
+        "apiKey": "API_KEY"
       },
-      options: {
-        templates: null
+      "options": {
+        "templates": null
       }
     }
   ]

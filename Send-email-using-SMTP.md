@@ -7,7 +7,7 @@ This section describes how to send emails using SMTP relay through concrete exam
 
 <h2 id="send-with-smtp-and-your-template">Using your own template</h2>
 
-#### 1rst step: configure .cliamrc.js
+Configure .cliamrc.js:
 
 In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *smtp*:
 
@@ -28,7 +28,7 @@ In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-c
 }
 ```
 
-#### 2nd step: adapt your input, fire transaction and send email
+Adapt your input, fire transaction and send email:
 
 The only thing that you must do, is to fill the *content* property instead of *data* in your payload. 
 
@@ -62,7 +62,7 @@ The *content* property accept an object array as value:
 
 <h2 id="send-with-smtp-and-cliam-template">Using cliam template</h2>
 
-#### 1rst step: configure .cliamrc.js
+Configure .cliamrc.js:
 
 In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *smtp*:
 
@@ -83,7 +83,7 @@ In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-c
 }
 ```
 
-#### 2nd step: adapt your input, fire transaction and send email
+Adapt your input, fire transaction and send email:
 
 ```javascript
 import { Cliam } from 'cliam';

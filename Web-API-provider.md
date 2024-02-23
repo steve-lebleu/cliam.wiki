@@ -12,7 +12,7 @@ Most common use case is email sending with your API provider. For all examples b
 
 #### 1rst step: configure .cliamrc.js
 
-In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
 
 ```json
     {
@@ -39,7 +39,7 @@ import { Cliam } from 'cliam';
 // Do some stuffs ...
 
 const payload = {
-  transporter: 'provider-api',
+  transporterId: 'provider-api',
   meta: {...},
   data: {...}
 };
@@ -57,7 +57,7 @@ Cliam.mail('user.welcome', payload)
 
 #### 1rst step: configure .cliamrc.json
 
-In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
 
 ```json
     {
@@ -80,7 +80,7 @@ import { Cliam } from 'cliam';
 // Do some stuffs ...
 
 const payload = {
-  transporter: 'provider-api',
+  transporterId: 'provider-api',
   meta: {...},
   content: [
     { type: 'text/html', value: '' }
@@ -106,7 +106,7 @@ The *content* property accept an object array as value:
 
 #### 1rst step: configure .cliamrc.js
 
-In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
 
 ```json
     {
@@ -127,7 +127,7 @@ import { Cliam } from 'cliam';
 // Do some stuffs ...
 
 const payload = {
-  transporters: 'provider-api',
+  transporterId: 'provider-api',
   meta: {...},
   data: {
     user: { 

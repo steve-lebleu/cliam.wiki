@@ -44,25 +44,11 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 
 ### variables
 
-#### Basics
-
-Values needed for some transporters, in some situations.
+ℹ️ This property is optional.
 
 ```json
 {
   "variables": {
-    "domain": "https://www.john-doe.com",
-  }
-}
-```
-
-#### With default addresses
-
-You can specify *from* and *reply-to* default informations in *addresses* property:
-
-```json
-{
-  "values": {
     "domain": "https://www.john-doe.com",
     "addresses": {
       "from": {
@@ -77,16 +63,19 @@ You can specify *from* and *reply-to* default informations in *addresses* proper
   }
 }
 ```
-This is not a requirement. When you put this information in cliamrc.json, you don't have to do it anymore during your queries, but you can. By example to manage a one shot case.
+
+When you put addresses in cliamrc.js, you don't have to do it anymore during your queries, but obviously you can override on fly.
 
 ### placeholders
 
-If you wish to use the templates exposed by Cliam, you'll need to fill the placeholders property.
+If you want to use the templates exposed by Cliam, fill in the optional **placeholders** property.
+
+ℹ️ All fields are required.
 
 ```json
 {
   "placeholders": {
-    "domain": "https://www.john-doe.com",
+    "url": "https://www.john-doe.com",
     "company": "John Doe Incorporated",
     "location": {
       "street": "Casino street",

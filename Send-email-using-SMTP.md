@@ -5,7 +5,7 @@ This section describes how to send emails using SMTP relay through concrete exam
 - [Using your own template](#send-with-smtp-and-your-template)
 - [Using cliam template](#send-with-smtp-and-cliam-template)
 
-<h2 id="send-with-smtp-and-your-template">Using your own template</h2>
+<h2 id="send-with-smtp-and-your-template">> Using your own template</h2>
 
 Configure .cliamrc.js:
 
@@ -60,7 +60,7 @@ The *content* property accept an object array as value:
 - Max 2 objects (type text/html and type text/plain).
 - Type text/plain is optionnal and will be generated from text/html if not present.
 
-<h2 id="send-with-smtp-and-cliam-template">Using cliam template</h2>
+<h2 id="send-with-smtp-and-cliam-template">> Using cliam template</h2>
 
 Configure .cliamrc.js:
 

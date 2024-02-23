@@ -38,7 +38,7 @@ import { Cliam } from 'cliam';
 // Do some stuffs ...
 
 const payload = {
-  transporter: 'hosting-smtp',
+  transporterId: 'hosting-smtp',
   meta: {...},
   content: [
     { type: 'text/html', value: '' }
@@ -85,16 +85,13 @@ In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-c
 
 #### 2nd step: adapt your input, fire transaction and send email
 
-Set the *compiler* property to 'default' in your payload, and assign values with the structure that goes well in *data* property:
-
 ```javascript
 import { Cliam } from 'cliam';
 
 // Do some stuffs ...
 
 const payload = {
-  compiler: 'default',
-  transporter: 'hosting-smtp',
+  transporterId: 'hosting-smtp',
   meta: {...},
   data: {
     user: { 

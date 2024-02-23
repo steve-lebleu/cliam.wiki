@@ -11,4 +11,4 @@ You can find here some explanations about Cliam. Don't hesitate to contact us or
 - Technical documentation
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Email-payload">Email payload</a>
   - <a href="https://github.com/steve-lebleu/cliam/wiki/Email-response">Email response</a>
-  - <a href="https://github.com/steve-lebleu/cliam/wiki/Transactions">Default transactions</a>
+  - <a href="https://github.com/steve-lebleu/cliam/wiki/Transactions">Transactions</a>

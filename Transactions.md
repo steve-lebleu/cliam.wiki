@@ -270,7 +270,7 @@ Should be fired when an order pass a step in your shipping process.
 }
 ```
 
-<h3 id="order-shipped">> order.shipped</h3>
+<h3 id="order-shipped"> order.shipped</h3>
 
 Should be fired when the order has been delivered.
 

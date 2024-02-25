@@ -17,7 +17,7 @@ This section describe the *.cliamrc.js* file structure.
 | sandbox       | boolean       | / | Enable / disable sandbox mode   | false |
 | [variables]     | object        | domain: string <br> [addresses:object] |  TLD <br> From and Reply-to default addresses | / <br> / |
 | [placeholders]  | object    | [company: object] <br> [theme: object] | Values who's can be used as placeholders in Cliam default templates | / |
-| transporters | object[]       | id: string <br> [provider]: string <br> auth: object <br> options: object | Unique id of the transporter <br /> Name of the web api provider <br /> Credentials as API key or username/pwd for SMTP<br /> Options according to the mode | / |
+| transporters | object[]       | id: string <br> [provider]: string <br> auth: object <br> options: object <br> templates: object | Unique id of the transporter <br /> Name of the web api provider <br /> Credentials as API key or username/pwd for SMTP<br /> Options according to the mode <br> Mapping between transaction event and templateId | / |
 
 <h2 id="properties-details">> Properties details</h2>
 
@@ -139,9 +139,9 @@ type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill'
 ```
 Property *auth.apiKey* is obviously required. *auth.apiSecret* - is required by Mailjet only.
 
-Property *templates* is a map between transactional events and templates references from the provider or from Cliam. If you refer to Cliam render engine, the key **must be** one of the supported transaction. If you refer to your provider, the key ben be one of the default ones, but as well a custom one if you want. In this last case, you just need to map correctly your custom event with the template id of your provider. 
+Property *templates* is a map between transactional events and templates references from the provider. The key can be one of the default ones, but as well a custom. In this last case, you just need to map correctly your custom event with the template id of your provider. 
 
-👉 See [supported transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions) for more information about transactions.
+👉 See [supported transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions) for more information about transactions and available default keys.
 
 #### SMTP server
 

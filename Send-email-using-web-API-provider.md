@@ -12,21 +12,19 @@ Most common use case is email sending with your API provider. For all examples b
 
 Configure .cliamrc.js
 
-In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
 ```json
     {
       "id": "provider-api",
-      "mode": "api",
       "provider": "mailgun",
       "auth": {
         "apiKey": "API_KEY"
       },
-      "options": {
-        "templates": {
-          "default": "default",
-          "user.welcome": "welcome",
-        }
+      "options": {},
+      "templates": {
+        "default": "default",
+        "user.welcome": "welcome",
       }
     },
 ```
@@ -40,6 +38,7 @@ import { Cliam } from 'cliam';
 
 const payload = {
   transporterId: 'provider-api',
+  renderEngine: 'provider',
   meta: {...},
   data: {...}
 };
@@ -57,12 +56,11 @@ Cliam.mail('user.welcome', payload)
 
 Configure .cliamrc.js:
 
-In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
 ```json
     {
       "id": "provider-api",
-      "mode": "api",
       "provider": "mailgun",
       "auth": {
         "apiKey": "API_KEY"
@@ -72,8 +70,6 @@ In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-clia
 
 Adapt your input, fire transaction and send email:
 
-The only thing that you must do, is to fill the *content* property instead of *data* in your payload. 
-
 ```javascript
 import { Cliam } from 'cliam';
 
@@ -81,9 +77,10 @@ import { Cliam } from 'cliam';
 
 const payload = {
   transporterId: 'provider-api',
+  renderEngine: 'self',
   meta: {...},
   content: [
-    { type: 'text/html', value: '' }
+    { type: 'text/html', value: '<html><p>Your content</p></html>' }
   ]
 };
   
@@ -106,12 +103,11 @@ The *content* property accept an object array as value:
 
 Configure .cliamrc.js:
 
-In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *api*:
+In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
 ```json
     {
       "id": "provider-api",
-      "mode": "api",
       "provider": "mailgun",
       "auth": {
         "apiKey": "API_KEY"
@@ -128,6 +124,7 @@ import { Cliam } from 'cliam';
 
 const payload = {
   transporterId: 'provider-api',
+  renderEngine: 'cliam',
   meta: {...},
   data: {
     user: { 

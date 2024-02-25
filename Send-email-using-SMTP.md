@@ -9,12 +9,11 @@ This section describes how to send emails using SMTP relay through concrete exam
 
 Configure .cliamrc.js:
 
-In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *smtp*:
+In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
 ```json
 {
       "id": "hosting-smtp",
-      "mode": "smtp",
       "auth": {
         "username": "USERNAME",
         "password": "¨PASSWORD"
@@ -30,8 +29,6 @@ In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-c
 
 Adapt your input, fire transaction and send email:
 
-The only thing that you must do, is to fill the *content* property instead of *data* in your payload. 
-
 ```javascript
 import { Cliam } from 'cliam';
 
@@ -39,9 +36,10 @@ import { Cliam } from 'cliam';
 
 const payload = {
   transporterId: 'hosting-smtp',
+  renderEngine: 'self',
   meta: {...},
   content: [
-    { type: 'text/html', value: '' }
+    { type: 'text/html', value: '<html><p>Email content</p></html>' }
   ]
 };
   
@@ -64,12 +62,11 @@ The *content* property accept an object array as value:
 
 Configure .cliamrc.js:
 
-In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define *mode* property with *smtp*:
+In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
 ```json
 {
       "id": "hosting-smtp",
-      "mode": "smtp",
       "auth": {
         "username": "USERNAME",
         "password": "¨PASSWORD"
@@ -92,6 +89,7 @@ import { Cliam } from 'cliam';
 
 const payload = {
   transporterId: 'hosting-smtp',
+  renderEngine: 'cliam',
   meta: {...},
   data: {
     user: { 

@@ -21,7 +21,6 @@ In *[cliamrc.js](https://github.com/konfer-be/cliam/wiki/Configuration-with-clia
       "auth": {
         "apiKey": "API_KEY"
       },
-      "options": {},
       "templates": {
         "default": "default",
         "user.welcome": "welcome",

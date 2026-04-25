@@ -2,12 +2,12 @@ This section describes how to send emails using SMTP relay through concrete exam
 
 ## > Table of contents
 
-- [Using your own template](#send-with-smtp-and-your-template)
-- [Using cliam template](#send-with-smtp-and-cliam-template)
+- [Configure your SMTP transporter](#configure-your-smtp-transporter)
+- [Send email](#send-email)
+  - [Using your own template](#send-with-smtp-and-your-template)
+  - [Using cliam template](#send-with-smtp-and-cliam-template)
 
-<h2 id="send-with-smtp-and-your-template">> Using your own template</h2>
-
-Configure `.cliamrc.js`:
+<h2 id="configure-your-smtp-transporter">> Configure your SMTP transporter</h2>
 
 In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
@@ -26,12 +26,14 @@ In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-c
 }
 ```
 
-Adapt your input, fire transaction and send email:
+<h2 id="send-email">> Send email</h2>
 
-```javascript
+<h3 id="send-with-smtp-and-your-template">> Using your own template</h3>
+
+To use your own templates, you pass `content` property with adapted input (`text/html` at least required):
+
+```typescript
 import { Cliam } from 'cliam';
-
-// Do some stuffs ...
 
 const payload = {
   transporterId: 'hosting-smtp',
@@ -52,35 +54,16 @@ Cliam.mail('user.welcome', payload)
 
 The *content* property accept an object array as value:
 
-- Min 1 object with type text/html.
-- Max 2 objects (type text/html and type text/plain).
-- Type text/plain is optionnal and will be generated from text/html if not present.
+- Min 1 object with type `text/html`.
+- Max 2 objects (type `text/html` and type `text/plain`).
+- Type `text/plain` is optionnal and will be generated from `text/html` if not present.
 
-<h2 id="send-with-smtp-and-cliam-template">> Using cliam template</h2>
+<h3 id="send-with-smtp-and-cliam-template">> Using cliam template</h3>
 
-In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
+Adapt your input using a `data` property and a **valid transactional event key**:
 
-```json
-{
-  "id": "hosting-smtp",
-  "auth": {
-    "username": "USERNAME",
-    "password": "¨PASSWORD"
-  },
-  "options": {
-    "host": "mail.host.com",
-    "port": 587,
-    "secure": true
-  }
-}
-```
-
-Adapt your input, fire transaction and send email:
-
-```javascript
+```typescript
 import { Cliam } from 'cliam';
-
-// Do some stuffs ...
 
 const payload = {
   transporterId: 'hosting-smtp',

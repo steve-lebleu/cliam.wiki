@@ -58,8 +58,6 @@ The *content* property accept an object array as value:
 
 <h2 id="send-with-smtp-and-cliam-template">> Using cliam template</h2>
 
-Configure .cliamrc.js:
-
 In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
 ```json
@@ -109,4 +107,4 @@ Cliam.mail('user.welcome', payload)
   });
 ```
 
-See [transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.
+⚠️ Cliam templates are only available for pre-defined transactions. See [transactions](https://github.com/steve-lebleu/cliam/wiki/Transactions) definitions to know more about available transactions and associated inputs.

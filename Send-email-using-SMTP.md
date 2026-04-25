@@ -35,7 +35,6 @@ import { Cliam } from 'cliam';
 
 const payload = {
   transporterId: 'hosting-smtp',
-  renderEngine: 'self',
   meta: {...},
   content: [
     { type: 'text/html', value: '<html><p>Email content</p></html>' }
@@ -87,7 +86,6 @@ import { Cliam } from 'cliam';
 
 const payload = {
   transporterId: 'hosting-smtp',
-  renderEngine: 'cliam',
   meta: {...},
   data: {
     user: { 

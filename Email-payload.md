@@ -5,7 +5,6 @@ This section describe the email payload structure.
 - [Resume](#properties-resume)
 - [Properties details](#properties-details)
   - [transporterId](#transporterId)
-  - [renderEngine](#renderEngine)
   - [meta](#meta)
   - [data](#data)
   - [content](#content)
@@ -15,7 +14,6 @@ This section describe the email payload structure.
 | Property      | Type          | Members | Description       | Values | Default |
 | ------------- |:-------------:| ------- | ----------------- | ------ | ------- |
 | [transporterId] | string      |         | Transporter id   | string | 1st transporter found in array |
-| [renderEngine]  | string      |         | Render engine   | self, cliam or provider | / |
 | meta          | object        | subject: string <br> to: object[] <br> [from: object] <br> [replyTo: object] <br> [cc:object[]] <br> [bcc:object[]] <br> [attachments:object[]] |  Email subject <br> Recipients list <br> From address <br> Reply-to address <br> CC addresses <br> BCC addresses <br> Attachements | * <br> [{email,name}] <br /> {email,name} <br> {email,name} <br> [{email,name}] <br> [{email,name}] <br> [{}] | / <br> / <br> *.cliamrc*  <br> *.cliamrc* <br> / <br> / <br> /  |
 | [data]      | object        | *       | Data to compile   | * | / |
 | [content]   | object[]      | *       | Compiled contents  | [ { type, value } ] | / |

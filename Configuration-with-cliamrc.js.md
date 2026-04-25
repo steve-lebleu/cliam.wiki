@@ -5,7 +5,7 @@ This section describe the *.cliamrc.js* file structure.
 - [Resume properties](#resume-properties)
 - [Properties details](#properties-details)
   - [sandbox](#sandbox)
-  - [variables](#variables)
+  - [defaults](#defaults)
   - [placeholders](#placeholders)
   - [transporters](#transporters)
 - [Examples](#examples)

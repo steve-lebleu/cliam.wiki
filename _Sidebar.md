@@ -1,1 +1,1 @@
-[![Discuss on Slack](https://img.shields.io/badge/discuss%20on-slack-brightgreen?logo=slack)](https://konferlelab.slack.com/C0B077TC001)
+[![Discuss on Slack](https://img.shields.io/badge/discuss%20on-slack-brightgreen?logo=slack)](https://konferlelab.slack.com/archives/C0B077TC001)

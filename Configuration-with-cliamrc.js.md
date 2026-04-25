@@ -131,7 +131,7 @@ If you work with a web API provider, your transporter should look like this:
       }
     }
   ]
-},
+}
 ```
 
 Property *provider* is required if you want to send emails using a web API. In this case, must be one of following supported providers:
@@ -151,6 +151,8 @@ If you work with a SMTP server, your *mode* should look like this:
 
 ```json
 {
+  "transporters": [
+    {
       "id": "unique-id-hosted-smtp",
       "auth": {
         "username": "USERNAME",
@@ -162,6 +164,8 @@ If you work with a SMTP server, your *mode* should look like this:
         "secure": true
       }
     }
+  ]
+}
 ```
 
 All properties are required.

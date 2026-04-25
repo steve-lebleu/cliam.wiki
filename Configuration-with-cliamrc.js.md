@@ -15,7 +15,7 @@ This section describe the *.cliamrc.js* file structure.
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
 | sandbox       | boolean       | / | Enable / disable sandbox mode   | false |
-| [variables]     | object        | domain: string <br> [addresses:object] |  TLD <br> From and Reply-to default addresses | / <br> / |
+| [defaults]     | object        | [addresses:object] |  TLD <br> From and Reply-to default addresses | / <br> / |
 | [placeholders]  | object    | [company: object] <br> [theme: object] | Values who's can be used as placeholders in Cliam default templates | / |
 | transporters | object[]       | id: string <br> [provider]: string <br> auth: object <br> options: object <br> templates: object | Unique id of the transporter <br /> Name of the web api provider <br /> Credentials as API key or username/pwd for SMTP<br /> Options according to the mode <br> Mapping between transaction event and templateId | / |
 
@@ -42,14 +42,13 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 - Mandril play with test api keys instead of separated environment
 - Actually the only way to test SMTP is to define test credentials directly in cliamrc.json.
 
-### variables
+### defaults
 
 ℹ️ This property is optional.
 
 ```json
 {
-  "variables": {
-    "domain": "https://www.john-doe.com",
+  "defaults": {
     "addresses": {
       "from": {
         "name": "John Doe",
@@ -135,7 +134,7 @@ If you work with a web API provider, your transporter should look like this:
 Property *provider* is required if you want to send emails using a web API. In this case, must be one of following supported providers:
 
 ```typescript
-type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'sendinblue' | 'postmark' | 'brevo';
+type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'resend' | 'postmark' | 'brevo' | 'ses';
 ```
 Property *auth.apiKey* is obviously required. *auth.apiSecret* - is required by Mailjet only.
 

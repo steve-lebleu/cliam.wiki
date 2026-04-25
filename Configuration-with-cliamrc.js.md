@@ -134,7 +134,7 @@ If you work with a web API provider, your transporter should look like this:
 Property *provider* is required if you want to send emails using a web API. In this case, must be one of following supported providers:
 
 ```typescript
-type Transporter = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'amazon-ses' | 'mailersend' | 'resend' | 'postmark' | 'brevo' | 'ses';
+type Provider = 'sparkpost' | 'sendgrid' | 'mailgun' | 'mailjet' | 'mandrill' | 'mailersend' | 'resend' | 'postmark' | 'brevo' | 'ses';
 ```
 Property *auth.apiKey* is obviously required. *auth.apiSecret* - is required by Mailjet only.
 

@@ -8,7 +8,6 @@ This section describe the *.cliamrc.js* file structure.
   - [defaults](#defaults)
   - [placeholders](#placeholders)
   - [transporters](#transporters)
-- [Examples](#examples)
 
 <h2 id="resume-properties">> Resume properties</h2>
 
@@ -21,7 +20,7 @@ This section describe the *.cliamrc.js* file structure.
 
 <h2 id="properties-details">> Properties details</h2>
 
-### sandbox
+### `sandbox`
 
 The sandbox property enable / disable a sandbox environment, and define the specifc addresses used in this mode. This option is not required, and sandbox is disabled by default.
 
@@ -42,7 +41,7 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 - Mandril play with test api keys instead of separated environment
 - Actually the only way to test SMTP is to define test credentials directly in cliamrc.json.
 
-### defaults
+### `defaults`
 
 ℹ️ This property is optional.
 
@@ -65,7 +64,7 @@ When the sandbox is active, some providers does'nt distribute really the mail, b
 
 When you put addresses in cliamrc.js, you don't have to do it anymore during your queries, but obviously you can override on fly.
 
-### placeholders
+### `placeholders`
 
 If you want to use the templates exposed by Cliam, fill in the optional **placeholders** property.
 
@@ -107,7 +106,7 @@ Property *socials* should be an array of objects for wich each entry name must b
 type SocialNetwork = 'github' | 'facebook' | 'twitter' | 'linkedin' | 'youtube' | 'instagram' | 'pinterest'
 ```
 
-### transporters
+### `transporters`
 
 The transporters property is required and can take all the transporters you want to use in your project, using *api* or *smtp*. 
 
@@ -116,6 +115,8 @@ The transporters property is required and can take all the transporters you want
 If you work with a web API provider, your transporter should look like this:
 
 ```json
+{
+  "transporters": [
     {
       "id": "unique-id-sendgrid-api",
       "provider": "sendgrid",
@@ -123,12 +124,14 @@ If you work with a web API provider, your transporter should look like this:
         "apiKey": "API_KEY"
       },
       "templates": {
-          "default": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "event.subscribe": "d-321bb40f548e4db8a628b4d6464ebacc",
-          "user.welcome": "d-321bb40f548e4db8a628b4d6464ebacc",
-          ...
-        }
-    },
+        "default": "d-321bb40f548e4db8a628b4d6464ebacc",
+        "event.subscribe": "d-321bb40f548e4db8a628b4d6464ebacc",
+        "user.welcome": "d-321bb40f548e4db8a628b4d6464ebacc",
+         ...
+      }
+    }
+  ]
+},
 ```
 
 Property *provider* is required if you want to send emails using a web API. In this case, must be one of following supported providers:

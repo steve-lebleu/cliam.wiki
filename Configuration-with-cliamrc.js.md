@@ -15,7 +15,7 @@ This section describe the *.cliamrc.js* file structure.
 | Property      | Type          | Properties | Description  | Default |
 | ------------- |:-------------:| ---------- | ------------ | ------- |
 | sandbox       | boolean       | / | Enable / disable sandbox mode   | false |
-| [defaults]     | object        | [addresses:object] |  TLD <br> From and Reply-to default addresses | / <br> / |
+| [defaults]     | object        | [addresses:object] | From and Reply-to default addresses | / <br> / |
 | [placeholders]  | object    | [company: object] <br> [theme: object] | Values who's can be used as placeholders in Cliam default templates | / |
 | transporters | object[]       | id: string <br> [provider]: string <br> auth: object <br> options: object <br> templates: object | Unique id of the transporter <br /> Name of the web api provider <br /> Credentials as API key or username/pwd for SMTP<br /> Options according to the mode <br> Mapping between transaction event and templateId | / |
 

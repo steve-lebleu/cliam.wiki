@@ -7,23 +7,22 @@ This section describes how to send emails using SMTP relay through concrete exam
 
 <h2 id="send-with-smtp-and-your-template">> Using your own template</h2>
 
-Configure .cliamrc.js:
+Configure `.cliamrc.js`:
 
 In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-cliamrc.js)*, define your transporter like this:
 
 ```json
 {
-      "id": "hosting-smtp",
-      "auth": {
-        "username": "USERNAME",
-        "password": "¨PASSWORD"
-      },
-      "options": {
-        "host": "mail.host.com",
-        "port": 587,
-        "secure": true
-      }
-    }
+  "id": "hosting-smtp",
+  "auth": {
+    "username": "USERNAME",
+    "password": "¨PASSWORD"
+  },
+  "options": {
+    "host": "mail.host.com",
+    "port": 587,
+    "secure": true
+  }
 }
 ```
 
@@ -66,17 +65,16 @@ In *[cliamrc.js](https://github.com/steve-lebleu/cliam/wiki/Configuration-with-c
 
 ```json
 {
-      "id": "hosting-smtp",
-      "auth": {
-        "username": "USERNAME",
-        "password": "¨PASSWORD"
-      },
-      "options": {
-        "host": "mail.host.com",
-        "port": 587,
-        "secure": true
-      }
-    }
+  "id": "hosting-smtp",
+  "auth": {
+    "username": "USERNAME",
+    "password": "¨PASSWORD"
+  },
+  "options": {
+    "host": "mail.host.com",
+    "port": 587,
+    "secure": true
+  }
 }
 ```
 
